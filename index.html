@@ -1,0 +1,1405 @@
+```html
+<!DOCTYPE html>
+<html lang="kk" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>АКТ Емтихан 2025 — Интерактивті Тест Платформасы</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom Glassmorphism & Animation Styles -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .dark .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.15), 0 8px 10px -6px rgba(99, 102, 241, 0.1);
+        }
+        .bg-mesh-light {
+            background-color: #f8fafc;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.1) 0px, transparent 50%);
+        }
+        .dark .bg-mesh-dark {
+            background-color: #090d16;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.22) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.18) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(16, 185, 129, 0.12) 0px, transparent 50%);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.3);
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(99, 102, 241, 0.6);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        .option-btn {
+            transition: all 0.2s ease;
+        }
+        .option-btn:active {
+            transform: scale(0.99);
+        }
+    </style>
+</head>
+<body class="bg-mesh-light dark:bg-mesh-dark text-slate-800 dark:text-slate-100 min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 glass border-b border-slate-200/50 dark:border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Brand / Logo -->
+            <button onclick="goHome()" class="flex items-center gap-3 group focus:outline-none">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-sky-500 to-emerald-400 flex items-center justify-center text-white shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+                <div class="text-left">
+                    <div class="font-extrabold text-base sm:text-lg leading-tight tracking-tight bg-gradient-to-r from-indigo-600 to-sky-500 dark:from-indigo-400 dark:to-sky-300 bg-clip-text text-transparent">
+                        АКТ Емтихан 2025
+                    </div>
+                    <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 hidden sm:block">
+                        250 сұрақ • 5 нұсқа • 5 жауап
+                    </div>
+                </div>
+            </button>
+
+            <!-- Right Controls -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Sound Toggle -->
+                <button id="soundToggle" onclick="toggleSound()" title="Дыбысты қосу/өшіру" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors">
+                    <svg id="soundOnIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
+                    </svg>
+                    <svg id="soundOffIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"></path>
+                    </svg>
+                </button>
+
+                <!-- Theme Toggle -->
+                <button onclick="toggleTheme()" title="Жарық/Қараңғы режим" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors">
+                    <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+
+                <!-- Home Button (visible during quiz/result) -->
+                <button id="navHomeBtn" onclick="confirmGoHome()" class="hidden px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors shadow-md shadow-indigo-500/20">
+                    Басты бет
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+        <!-- ================= VIEW 1: HOME DASHBOARD ================= -->
+        <section id="homeView" class="animate-fade-in">
+            <!-- Hero Banner -->
+            <div class="glass rounded-3xl p-6 sm:p-10 mb-8 relative overflow-hidden">
+                <div class="absolute -right-16 -top-16 w-64 h-64 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-sky-500/15 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                    <div class="max-w-2xl">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 mb-4">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            akt_emtihan_2025 studentterge.pdf базасы
+                        </span>
+                        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3">
+                            АКТ емтиханына <span class="bg-gradient-to-r from-indigo-600 via-sky-500 to-emerald-500 dark:from-indigo-400 dark:via-sky-400 dark:to-emerald-400 bg-clip-text text-transparent">заманауи</span> дайындық
+                        </h1>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Барлық тақырыптар 5 нұсқаға (50 сұрақтан) бөлінген. Әр сұрақта 5 жауап нұсқасы (A–E) бар. «Дайындық» режимінде бірден түсіндірме алыңыз немесе «Емтихан» режимінде таймермен өз біліміңізді сынаңыз.
+                        </p>
+                    </div>
+
+                    <!-- Overall Stats Card -->
+                    <div class="glass-card rounded-2xl p-5 flex items-center gap-6 shrink-0">
+                        <div class="text-center">
+                            <div id="totalAnsweredStat" class="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">0/5</div>
+                            <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Өткен бөлім</div>
+                        </div>
+                        <div class="w-px h-10 bg-slate-200 dark:bg-slate-700"></div>
+                        <div class="text-center">
+                            <div id="avgScoreStat" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">0%</div>
+                            <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Орташа нәтиже</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Toolbar -->
+                <div class="relative z-10 mt-6 pt-6 border-t border-slate-200/60 dark:border-white/10 flex flex-wrap items-center justify-between gap-4">
+                    <!-- Mode Selector -->
+                    <div class="flex items-center gap-2 bg-slate-100/80 dark:bg-slate-800/80 p-1 rounded-2xl">
+                        <button id="modePracticeBtn" onclick="setGlobalMode('practice')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-indigo-600 text-white shadow-sm">
+                            🎓 Дайындық режимі
+                        </button>
+                        <button id="modeExamBtn" onclick="setGlobalMode('exam')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+                            ⏱️ Емтихан режимі (60 мин)
+                        </button>
+                    </div>
+
+                    <!-- Shuffle Toggle -->
+                    <div class="flex items-center gap-4">
+                        <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                            <input type="checkbox" id="shuffleToggle" class="sr-only peer" checked>
+                            <div class="w-11 h-6 bg-slate-300 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600 relative"></div>
+                            <span class="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300">Араластыру (Shuffle)</span>
+                        </label>
+                        <button onclick="resetAllProgress()" class="text-xs font-medium text-rose-500 hover:text-rose-600 dark:hover:text-rose-400 underline underline-offset-4 transition-colors">
+                            Прогресті тазалау
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 Quiz Blocks Grid -->
+            <div class="flex items-center justify-between mb-5">
+                <h2 class="text-lg sm:text-xl font-bold">Тест бөлімдерін таңдаңыз</h2>
+                <span class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">Жалпы: 250 сұрақ</span>
+            </div>
+            <div id="sectionsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                <!-- Populated dynamically via JS -->
+            </div>
+
+            <!-- Keyboard Shortcuts Hint -->
+            <div class="mt-8 glass rounded-2xl p-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-500 dark:text-slate-400">
+                <span class="flex items-center gap-1.5"><kbd class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 font-mono font-bold text-slate-700 dark:text-slate-200">1-5</kbd> немесе <kbd class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 font-mono font-bold text-slate-700 dark:text-slate-200">A-E</kbd> — Жауап беру</span>
+                <span class="flex items-center gap-1.5"><kbd class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 font-mono font-bold text-slate-700 dark:text-slate-200">Enter</kbd> / <kbd class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 font-mono font-bold text-slate-700 dark:text-slate-200">→</kbd> — Келесі сұрақ</span>
+                <span class="flex items-center gap-1.5"><kbd class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 font-mono font-bold text-slate-700 dark:text-slate-200">←</kbd> — Алдыңғы сұрақ</span>
+                <span class="flex items-center gap-1.5"><kbd class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 font-mono font-bold text-slate-700 dark:text-slate-200">B</kbd> — Белгілеу (Bookmark)</span>
+            </div>
+        </section>
+
+        <!-- ================= VIEW 2: QUIZ INTERFACE ================= -->
+        <section id="quizView" class="hidden animate-fade-in">
+            <!-- Top Quiz Header Bar -->
+            <div class="glass rounded-2xl p-4 mb-5 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span id="quizModeBadge" class="px-3 py-1 rounded-full text-xs font-bold shrink-0 bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300">
+                        Дайындық
+                    </span>
+                    <h2 id="quizSectionTitle" class="font-bold text-sm sm:text-base truncate">
+                        1-нұсқа
+                    </h2>
+                </div>
+
+                <div class="flex items-center gap-3 sm:gap-5">
+                    <!-- Timer -->
+                    <div id="timerBox" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 font-mono font-bold text-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span id="timerText">60:00</span>
+                    </div>
+
+                    <!-- Progress Counter -->
+                    <div class="text-sm font-bold text-slate-700 dark:text-slate-200">
+                        <span id="currentQIndexText" class="text-indigo-600 dark:text-indigo-400">1</span> / <span id="totalQCountText">50</span>
+                    </div>
+
+                    <!-- Finish Button -->
+                    <button onclick="confirmFinishQuiz()" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition-colors shadow-md shadow-emerald-500/20">
+                        Аяқтау
+                    </button>
+                </div>
+
+                <!-- Linear Progress Bar -->
+                <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div id="quizProgressBar" class="h-full bg-gradient-to-r from-indigo-500 via-sky-500 to-emerald-400 transition-all duration-300 rounded-full" style="width: 2%;"></div>
+                </div>
+            </div>
+
+            <!-- Main Two-Column Quiz Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left: Question Card -->
+                <div class="lg:col-span-8 flex flex-col gap-4">
+                    <div class="glass rounded-3xl p-5 sm:p-8 shadow-xl shadow-slate-900/5">
+                        <!-- Question Meta + Bookmark -->
+                        <div class="flex items-start justify-between gap-4 mb-5">
+                            <span id="questionNumberPill" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300">
+                                Сұрақ №1
+                            </span>
+                            <button id="bookmarkBtn" onclick="toggleBookmark()" class="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-colors bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-amber-500">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+                                </svg>
+                                <span>Белгілеу</span>
+                            </button>
+                        </div>
+
+                        <!-- Question Text -->
+                        <h3 id="questionText" class="text-lg sm:text-xl font-bold leading-snug mb-6 text-slate-900 dark:text-white">
+                            Сұрақ жүктелуде...
+                        </h3>
+
+                        <!-- 5 Options Container -->
+                        <div id="optionsContainer" class="flex flex-col gap-3">
+                            <!-- Populated via JS -->
+                        </div>
+
+                        <!-- Explanation Box (Practice Mode Only) -->
+                        <div id="explanationBox" class="hidden mt-6 p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/30 animate-fade-in">
+                            <div class="flex items-center gap-2 font-bold text-xs uppercase tracking-wider text-indigo-700 dark:text-indigo-300 mb-1">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                Түсіндірме
+                            </div>
+                            <p id="explanationText" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="flex items-center justify-between gap-4">
+                        <button id="prevBtn" onclick="prevQuestion()" class="px-5 py-3 rounded-2xl glass hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm flex items-center gap-2 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+                            </svg>
+                            Алдыңғы
+                        </button>
+
+                        <button id="nextBtn" onclick="nextQuestion()" class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm flex items-center gap-2 transition-colors shadow-lg shadow-indigo-500/25">
+                            Келесі
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: Question Navigator Grid -->
+                <aside class="lg:col-span-4 glass rounded-3xl p-5 sticky top-24">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="font-bold text-sm">Сұрақтар навигаторы</h4>
+                        <span id="answeredCountBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                            0 / 50
+                        </span>
+                    </div>
+
+                    <!-- Grid 1-50 -->
+                    <div id="navigatorGrid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-2 max-h-[380px] overflow-y-auto pr-1">
+                        <!-- Populated via JS -->
+                    </div>
+
+                    <!-- Legend -->
+                    <div class="mt-5 pt-4 border-t border-slate-200/60 dark:border-white/10 grid grid-cols-2 gap-2 text-[11px] font-medium text-slate-600 dark:text-slate-400">
+                        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-indigo-600"></span> Белсенді</div>
+                        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-emerald-500"></span> Дұрыс</div>
+                        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-rose-500"></span> Қате</div>
+                        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-amber-400"></span> Белгіленген</div>
+                        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-sky-500"></span> Жауап берілген</div>
+                        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-slate-200 dark:bg-slate-700"></span> Бос</div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ================= VIEW 3: RESULTS & REVIEW ================= -->
+        <section id="resultView" class="hidden animate-fade-in">
+            <div class="glass rounded-3xl p-6 sm:p-10 text-center mb-8 relative overflow-hidden">
+                <div class="relative z-10 max-w-2xl mx-auto">
+                    <div id="resultEmoji" class="text-5xl mb-3">🏆</div>
+                    <h2 id="resultGradeTitle" class="text-2xl sm:text-4xl font-extrabold mb-2">Өте жақсы!</h2>
+                    <p id="resultSubtitle" class="text-slate-600 dark:text-slate-300 text-sm sm:text-base mb-6">
+                        1-нұсқа сәтті аяқталды
+                    </p>
+
+                    <!-- Circular Score Display -->
+                    <div class="inline-flex items-center justify-center w-36 h-36 rounded-full bg-gradient-to-tr from-indigo-500 via-sky-500 to-emerald-400 p-1.5 mb-6 shadow-xl shadow-indigo-500/20">
+                        <div class="w-full h-full rounded-full bg-white dark:bg-slate-900 flex flex-col items-center justify-center">
+                            <span id="resultPercentText" class="text-3xl sm:text-4xl font-extrabold text-indigo-600 dark:text-indigo-400">0%</span>
+                            <span id="resultFractionText" class="text-xs font-semibold text-slate-500 dark:text-slate-400">0 / 50</span>
+                        </div>
+                    </div>
+
+                    <!-- Mini Stats -->
+                    <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-8">
+                        <div class="glass-card rounded-2xl p-3">
+                            <div id="resCorrectCount" class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400">0</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400">Дұрыс</div>
+                        </div>
+                        <div class="glass-card rounded-2xl p-3">
+                            <div id="resWrongCount" class="text-xl font-extrabold text-rose-600 dark:text-rose-400">0</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400">Қате</div>
+                        </div>
+                        <div class="glass-card rounded-2xl p-3">
+                            <div id="resUnansweredCount" class="text-xl font-extrabold text-amber-600 dark:text-amber-400">0</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400">Бос</div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <button id="retryMistakesBtn" onclick="startMistakesQuiz()" class="px-5 py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm transition-colors shadow-lg shadow-rose-500/20">
+                            🔁 Тек қате сұрақтармен жұмыс
+                        </button>
+                        <button onclick="restartCurrentSection()" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition-colors shadow-lg shadow-indigo-500/20">
+                            Қайта тапсыру
+                        </button>
+                        <button onclick="goHome()" class="px-5 py-3 rounded-2xl glass hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm transition-colors">
+                            Басты бетке оралу
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mistakes Review List -->
+            <div class="glass rounded-3xl p-5 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <h3 class="text-lg font-bold">Жауаптарды талдау</h3>
+                    <div class="flex gap-2">
+                        <button id="filterAllBtn" onclick="renderReviewList('all')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white">Барлығы</button>
+                        <button id="filterWrongBtn" onclick="renderReviewList('wrong')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Тек қателер</button>
+                    </div>
+                </div>
+                <div id="reviewListContainer" class="flex flex-col gap-4">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Modal Dialog (No alert/confirm!) -->
+    <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="glass-card rounded-3xl p-6 max-w-sm w-full shadow-2xl animate-fade-in">
+            <h3 id="modalTitle" class="text-lg font-bold mb-2">Растау</h3>
+            <p id="modalMessage" class="text-sm text-slate-600 dark:text-slate-300 mb-6"></p>
+            <div class="flex justify-end gap-3">
+                <button id="modalCancelBtn" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                    Болдырмау
+                </button>
+                <button id="modalConfirmBtn" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors">
+                    Растау
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================================
+           1. AUDIO ENGINE (Web Audio API - No external URLs)
+           ===================================================================== */
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function playTone(type) {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                const now = audioCtx.currentTime;
+
+                if (type === 'correct') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.12); // G5
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                } else if (type === 'wrong') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(240, now);
+                    osc.frequency.linearRampToValueAtTime(160, now + 0.18);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                } else if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(600, now);
+                    gain.gain.setValueAtTime(0.04, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+                    osc.start(now);
+                    osc.stop(now + 0.06);
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundOnIcon').classList.toggle('hidden', !soundEnabled);
+            document.getElementById('soundOffIcon').classList.toggle('hidden', soundEnabled);
+        }
+
+        /* =====================================================================
+           2. THEME & MODAL HELPERS
+           ===================================================================== */
+        function toggleTheme() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            localStorage.setItem('akt_theme', html.classList.contains('dark') ? 'dark' : 'light');
+        }
+        if (localStorage.getItem('akt_theme') === 'light') {
+            document.documentElement.classList.remove('dark');
+        }
+
+        let modalCallback = null;
+        function showModal(title, message, onConfirm, confirmText = 'Растау', confirmColor = 'bg-indigo-600 hover:bg-indigo-700') {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = message;
+            const btn = document.getElementById('modalConfirmBtn');
+            btn.textContent = confirmText;
+            btn.className = `px-4 py-2 rounded-xl text-white text-sm font-semibold transition-colors ${confirmColor}`;
+            modalCallback = onConfirm;
+            btn.onclick = () => {
+                closeModal();
+                if (modalCallback) modalCallback();
+            };
+            const modal = document.getElementById('customModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('customModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /* =====================================================================
+           3. QUESTION BANK (5 Sections x 50 Questions = 250 Questions, 5 Options)
+           Based on akt_emtihan_2025 studentterge.pdf
+           Format: [question, [optA, optB, optC, optD, optE], correctIndex, explanation]
+           ===================================================================== */
+        const QUIZ_SECTIONS = [
+            {
+                id: 'sec1',
+                title: '1-нұсқа: Компьютер архитектурасы, ОЖ және Word',
+                desc: 'Процессор, жад түрлері, Windows ОЖ, MS Word, файлдық жүйелер мен пернелер.',
+                icon: '💻',
+                color: 'from-indigo-500 to-violet-500',
+                questions: [
+                    ["Операциялық жүйе дегеніміз не?", ["Аппараттық құралдарды басқаратын және қолданбалы бағдарламалардың жұмысын қамтамасыз ететін жүйелік бағдарламалар кешені", "Мәтіндік құжаттарды теруге арналған қолданбалы бағдарлама", "Компьютердің ішкі электрондық тақшасы", "Ғаламдық желіге қосылатын модем", "Деректер базасын сақтайтын файл"], 0, "ОЖ — компьютердің аппараттық ресурстарын басқарып, пайдаланушы мен бағдарламалар арасындағы интерфейсті қамтамасыз ететін негізгі жүйелік БҚ."],
+                    ["Аналық тақша (материнская плата) дегеніміз не?", ["Компьютердің барлық негізгі компоненттерін (процессор, жедел жад, карталар) біріктіретін негізгі плата", "Тек дыбысты өңдеуге арналған карта", "Ақпаратты қағазға басатын құрылғы", "Желілік кабельдерді жалғайтын коннектор", "Сыртқы флеш-жинақтауыш"], 0, "Аналық плата — жүйелік блок ішіндегі барлық құрылғыларды өзара байланыстыратын ең үлкен электрондық тақша."],
+                    ["Микропроцессор не үшін арналған?", ["Деректерді өңдеу және арифметикалық-логикалық операциялар мен басқаруды орындау үшін", "Ақпаратты қағазға шығару үшін", "Компьютерді салқындату үшін", "Мәтінді сканерлеу үшін", "Электр қуатын жинақтау үшін"], 0, "Орталық процессор (CPU) — компьютердің «миы», барлық есептеулер мен командаларды орындайды."],
+                    ["Алғашқы ЭЕМ қашан пайда болды?", ["XX ғасырдың 40-шы жылдары (1946 ж.)", "XX ғасырдың 80-ші жылдары", "XIX ғасырдың соңында", "XXI ғасырдың басында", "XX ғасырдың 20-шы жылдары"], 0, "Алғашқы электронды есептеуіш машина (ENIAC) 1946 жылы құрастырылған."],
+                    ["Қай құрылғы шығару құрылғысына жатпайды?", ["Сканер", "Монитор", "Принтер", "Плоттер", "Колонка (динамик)"], 0, "Сканер — қағаздағы ақпаратты компьютерге енгізу құрылғысы."],
+                    ["Микропроцессордың тактілі жиілігі немен өлшенеді?", ["Мегагерц (МГц) және Гигагерц (ГГц)", "Байт және Килобайт", "Пиксель", "Дюйм", "Секунд"], 0, "Тактілі жиілік процессордың секундына орындайтын тактілер санын көрсетеді (МГц/ГГц)."],
+                    ["Себеттің (Корзина) атқаратын қызметі:", ["Жойылған файлдар мен бумаларды уақытша сақтау", "Вирустарды емдеу", "Файлдарды архивтеу", "Интернеттен файл жүктеу", "Жүйені қайта жүктеу"], 0, "Себетке түскен файлдарды қажет кезде қалпына келтіруге немесе біржола өшіруге болады."],
+                    ["Windows-та терезені жылжыту үшін не істеу керек?", ["Терезенің тақырып жолағынан тышқанмен ұстап сүйреу", "Терезенің ішкі бос жерінен басу", "Жұмыс үстелін екі рет шерту", "Alt+F4 пернелерін басу", "Терезенің төменгі оң бұрышын басу"], 0, "Терезе тақырып жолағынан (Title bar) сүйрегенде орнын ауыстырады."],
+                    ["Плоттер бұл:", ["Үлкен форматтағы сызбаларды, графиктер мен карталарды қағазға шығаратын құрылғы", "Мәтіндік файлдарды оқитын бағдарлама", "Деректерді сақтайтын магниттік диск", "Дыбысты жазатын микрофон", "Бейне ойындарға арналған манипулятор"], 0, "Плоттер (графопостроитель) — инженерлік сызбаларды басып шығаруға арналған."],
+                    ["Есептер тақтасы (Панель задач) не үшін керек?", ["Іске қосылған бағдарламаларды көру, олардың арасында ауысу және Пуск мәзірін ашу үшін", "Сурет салу үшін", "Қатты дискіні пішімдеу үшін", "Мәтін теру үшін", "BIOS баптауларын өзгерту үшін"], 0, "Есептер тақтасы әдетте экранның төменгі жағында орналасады."],
+                    ["Жарлықты (ярлык) құрудың дұрыс жолы:", ["Объектіні тінтуірдің оң жағымен басып -> Создать ярлык (Жарлық жасау)", "Файлды себетке тастау", "Ctrl+P пернесін басу", "Файл атауының кеңейтілуін .exe қылу", "Мониторды өшіріп қосу"], 0, "Жарлық — файлдың өзі емес, оған апаратын сілтеме."],
+                    ["Процессордың ерекше жоғары жылдамдықты жады:", ["Кэш-жад (Cache memory)", "Қатты диск (HDD)", "CD-ROM", "Флешка", "Стример"], 0, "Кэш-жад процессор мен жедел жад арасындағы буфер қызметін атқарады."],
+                    ["Қатты магниттік дискідегі жинақтағыш:", ["HDD (Hard Disk Drive)", "RAM", "CPU", "BIOS", "UPS"], 0, "HDD — деректерді магниттік дискілерге ұзақ мерзімге сақтайтын құрылғы."],
+                    ["Жедел (оперативтік) жад (RAM) дегеніміз не?", ["Компьютер жұмыс істеп тұрған кездегі деректер мен бағдарламаларды уақытша сақтайтын жад", "Тек оқуға арналған тұрақты жад", "Қағаздан мәтін оқитын құрылғы", "Желілік адаптер", "Бейнекарта процессоры"], 0, "Компьютер өшірілген кезде жедел жадтағы деректер жойылады."],
+                    ["Сұхбаттасу терезелері не үшін қолданылады?", ["Пайдаланушыдан қосымша ақпарат алу және параметрлерді баптау үшін", "Компьютерді салқындату үшін", "Музыка тыңдау үшін", "Тек уақытты көрсету үшін", "Вирус іздеу үшін"], 0, "Диалогтік терезелер командалардың параметрлерін таңдауға мүмкіндік береді."],
+                    ["Windows ОЖ-де тышқанның оң жақ батырмасы қандай мәзірді шығарады?", ["Контекстік мәзір", "Бас мәзір", "Сақтау мәзірі", "Файл мәзірі", "Анықтама мәзірі"], 0, "Контекстік мәзір таңдалған объектіге қатысты жиі қолданылатын әрекеттерді көрсетеді."],
+                    ["Мәтіндік құжаттарды дайындауға, түзетуге және басып шығаруға арналған Windows қолданбасы:", ["Microsoft Word", "Microsoft Excel", "Microsoft Access", "Paint", "Калькулятор"], 0, "MS Word — ең танымал мәтіндік процессор."],
+                    ["MS Word. Беттің жоғарғы немесе төменгі жағында орналасқан қайталанатын тақырыптық мәліметтер:", ["Колонтитулдар", "Жақтаулар", "Сілтемелер", "Диаграммалар", "Макростар"], 0, "Колонтитулдарға бет нөмірі, құжат атауы, күні сияқты ақпараттар жазылады."],
+                    ["Арифметикалық-логикалық амалдар орындау құрылғысы:", ["Процессор (АЛУ)", "Монитор", "Сканер", "Тінтуір", "Пернетақта"], 0, "Процессор құрамындағы АЛУ (арифметикалық-логикалық құрылғы) барлық есептеулерді орындайды."],
+                    ["MS Word. Қаріптер (Шрифт) ұғымына не жатпайды?", ["Беттің бағдары (Ориентация страницы)", "Қаріптің өлшемі", "Қаріптің түсі", "Жазылуы (Жартылай жуан, курсив)", "Қаріптің аты (Times New Roman, Arial)"], 0, "Беттің бағдары (кітаптық/альбомдық) — бет параметрі, қаріп параметрі емес."],
+                    ["Есептеу техникасының дамуындағы бірінші буында не пайдаланылған?", ["Электронды-вакуумдық шамдар", "Транзисторлар", "Интегралдық схемалар", "Микропроцессорлар", "Нейрондық желілер"], 0, "Бірінші буын (1940–1950 жж.) ЭЕМ-дерінің элементтік базасы — электронды шамдар."],
+                    ["Ақпараттық технология дегеніміз не?", ["Ақпаратты жинау, сақтау, өңдеу, тасымалдау әдістері мен құралдарының жиынтығы", "Тек компьютерлік ойындар", "Тек интернет сайттары", "Принтер мен сканер", "Қағазға басылған кітаптар"], 0, "АТ ақпаратпен жұмыс істеудің барлық технологиялық процестерін қамтиды."],
+                    ["Компьютердің программалық құралдарына (БҚ) мыналар жатады:", ["Жүйелік, қолданбалы және аспаптық (бағдарламалау жүйелері) БҚ", "Тек монитор мен жүйелік блок", "Принтер, сканер, плоттер", "RAM, ROM, CPU", "Желілік кабельдер"], 0, "Бағдарламалық қамтамасыз ету 3 негізгі топқа бөлінеді."],
+                    ["MS Word. Жолдардың ара қашықтығын не арқылы тағайындайды?", ["Абзац сұхбат терезесіндегі жоларалық интервал (Междустрочный интервал)", "Бет нөмірі", "Колонтитул", "Кесте құру", "Символ кірістіру"], 0, "Жоларалық интервал «Басты» (Главная) -> «Абзац» тобында орнатылады."],
+                    ["Word редакторында сөйлемді ерекшелеу үшін сол сөйлем ішінде не істейміз?", ["Ctrl пернесін басып тұрып тінтуірді бір рет шерту", "Alt пернесін басу", "Shift+Del басу", "Тінтуірдің оң жағын екі рет басу", "Esc пернесін басу"], 0, "Ctrl + шерту — тұтас сөйлемді, 3 рет шерту — абзацты ерекшелейді."],
+                    ["Word редакторында кестенің келесі ұяшығына көшу пернесі:", ["Tab", "Esc", "Backspace", "Print Screen", "Scroll Lock"], 0, "Tab пернесі келесі ұяшыққа, ал соңғы ұяшықта тұрса жаңа жол қосуға мүмкіндік береді."],
+                    ["CD компакт дискінің стандартты сыйымдылығы:", ["700 МБ", "4.7 ГБ", "1.44 МБ", "1 ТБ", "25 ГБ"], 0, "CD дискілері шамамен 650–700 МБ ақпарат сыйғызады."],
+                    ["DVD-R дискісінің стандартты сыйымдылығы:", ["4.7 ГБ", "700 МБ", "128 МБ", "1.44 МБ", "100 ГБ"], 0, "Бір қабатты DVD-R дискісінің көлемі — 4.7 ГБ."],
+                    ["Операциялық жүйеге жатады:", ["Windows, Linux, macOS, Android", "MS Word, Excel, Access", "Photoshop, CorelDRAW", "Google Chrome, Opera", "WinRAR, 7-Zip"], 0, "Windows, Linux, macOS — кең таралған операциялық жүйелер."],
+                    ["Кез келген бір символ компьютерде (ASCII) қанша орын алады?", ["1 байт (8 бит)", "1 бит", "4 байт", "16 байт", "1 килобайт"], 0, "Бір символды кодтауға әдетте 1 байт = 8 бит жұмсалады."],
+                    ["Мәтінді сканер арқылы компьютерге енгізіп, тану (OCR) бағдарламасы:", ["ABBYY FineReader", "Adobe Premiere", "MS PowerPoint", "WinRAR", "CCleaner"], 0, "ABBYY FineReader — қағаздағы мәтінді өңделетін электронды мәтінге айналдырады."],
+                    ["6 байтта неше бит болады?", ["48 бит", "12 бит", "24 бит", "64 бит", "36 бит"], 0, "1 байт = 8 бит, сондықтан 6 × 8 = 48 бит."],
+                    ["Word-та бір сөзді басқа сөзбен ауыстыру үшін қолданылатын команда:", ["Найти и заменить (Іздеу және ауыстыру, Ctrl+H)", "Сохранить как", "Печать", "Вставка", "Сортировка"], 0, "Ctrl+H пернелері «Іздеу және ауыстыру» терезесін ашады."],
+                    ["Есептеу техникасының дамуындағы екінші буынында не пайдаланылған?", ["Транзисторлар", "Вакуумдық шамдар", "Үлкен интегралдық схемалар", "Оптикалық чиптер", "Перфокарталар"], 0, "Екінші буын (1950–1960 жж.) ЭЕМ-дері транзисторларға негізделді."],
+                    ["Тұрақты жад құрылғысы (BIOS сақтайтын):", ["ТЖҚ (ROM - Read Only Memory)", "ЖЖҚ (RAM)", "Кэш-жад", "Регистр", "Буфер"], 0, "ROM — электр қуаты өшкенде де деректерін жоғалтпайтын, тек оқуға арналған жад."],
+                    ["Файлды фрагментациялау деген нені білдіреді?", ["Файл бөліктерінің қатты дискідегі әртүрлі кластерлерге шашырап жазылуы", "Файлды мүлдем өшіру", "Файлды парольмен жабу", "Файлды сығу (архивтеу)", "Файлды басқа компьютерге жіберу"], 0, "Дефрагментация процесі шашыраған файл бөліктерін біріктіріп, диск жылдамдығын арттырады."],
+                    ["Мәтіндік файлдың жиі кездесетін кеңейтілуі:", [".docx, .txt, .rtf", ".xlsx, .csv", ".jpg, .png", ".mp3, .wav", ".mp4, .avi"], 0, "MS Word құжаттары .docx, қарапайым мәтіндер .txt кеңейтілуімен сақталады."],
+                    ["Word бағдарламасында мәтінді буферден қою (Вставить) пернелер комбинациясы:", ["Ctrl + V", "Ctrl + C", "Ctrl + X", "Ctrl + Z", "Ctrl + S"], 0, "Ctrl+V — қою, Ctrl+C — көшіру, Ctrl+X — қиып алу."],
+                    ["Word бағдарламасында мәтінді буферге көшіру (Копировать) пернелер комбинациясы:", ["Ctrl + C", "Ctrl + V", "Ctrl + A", "Ctrl + P", "Ctrl + F"], 0, "Ctrl+C таңдалған мәтінді алмасу буферіне көшіреді."],
+                    ["Word редакторында беттердің нөмірін қай мәзірден қоюға болады?", ["Кірістіру (Вставка) -> Бет нөмірі", "Түр (Вид)", "Рецензиялау", "Басты (Главная)", "Сілтемелер"], 0, "Бет нөмірлері, кесте, сурет және колонтитулдар «Кірістіру» (Вставка) мәзірінде."],
+                    ["Принтер түрлеріне жатпайды:", ["Сканерлік", "Лазерлік", "Сиябүріккіш (Струйный)", "Матрицалық", "Термопринтер"], 0, "Сканерлік принтер деген түр жоқ; сканер — бөлек енгізу құрылғысы."],
+                    ["Windows ОЖ үшін стандартты файлдық жүйе:", ["NTFS, FAT32", "EXT4", "APFS", "HFS+", "Btrfs"], 0, "Windows жүйесінде негізінен NTFS және FAT32/exFAT қолданылады."],
+                    ["Байттардың әлдебір атауы бар тізбегін не деп атайды?", ["Файл", "Каталог (Бума)", "Сектор", "Кластер", "Пиксель"], 0, "Файл — дискідегі атауы бар логикалық деректер бірлігі."],
+                    ["«Марк І» ең алғашқы АҚШ есептеу машинасының құрастырушысы кім?", ["Говард Эйкен", "Блез Паскаль", "Чарльз Бэббидж", "Джон фон Нейман", "Алан Тьюринг"], 0, "«Марк І» 1944 жылы Говард Эйкеннің жетекшілігімен жасалған."],
+                    ["Қозғалатын бөліктері жоқ, жылдамдығы жоғары жартылай өткізгішті жинақтауыш:", ["SSD (Solid State Drive)", "HDD", "DVD-RW", "FDD", "CD-R"], 0, "SSD — флеш-жадқа негізделген, HDD-ден әлдеқайда жылдам жинақтауыш."],
+                    ["Ақпараттың ең кіші екілік өлшем бірлігі:", ["Бит", "Байт", "Килобайт", "Мегабайт", "Герц"], 0, "Бит (0 немесе 1) — ақпараттың ең кіші өлшем бірлігі."],
+                    ["Ноутбуктерде тінтуірдің функциясын орындайтын, саусақпен басқарылатын енгізу құрылғысы:", ["Тачпад (Touchpad)", "Трекбол", "Джойстик", "Плоттер", "Веб-камера"], 0, "Тачпад ноутбук корпусына кіріктірілген сенсорлық панель."],
+                    ["Флешка, тінтуір сияқты сыртқы құрылғыларды қосуға арналған әмбебап интерфейс:", ["USB", "HDMI", "VGA", "LAN (RJ-45)", "AUX"], 0, "USB — перифериялық құрылғыларды қосатын әмбебап тізбекті шина."],
+                    ["1024 Байтқа тең ақпараттың өлшем бірлігі:", ["1 Килобайт (КБ)", "1 Мегабайт (МБ)", "1 Гигабайт (ГБ)", "1 Бит", "1 Терабайт (ТБ)"], 0, "Екілік жүйеде 1 КБ = 2^10 = 1024 байт."],
+                    ["Компьютердің жұмысын электр қуатының кенеттен үзілуінен қорғайтын құрылғы:", ["UPS (Үздіксіз қуат көзі / ИБП)", "Бейнекарта", "Кулер", "Процессор", "Сканер"], 0, "UPS жарық сөнгенде компьютерді уақытша қуатпен қамтамасыз етеді."]
+                ]
+            },
+            {
+                id: 'sec2',
+                title: '2-нұсқа: Excel және электрондық кестелер',
+                desc: 'Ұяшықтар, сілтемелер, формулалар, =СРЗНАЧ, МАКС, МИН, ЕСЛИ есептері.',
+                icon: '📊',
+                color: 'from-emerald-500 to-teal-500',
+                questions: [
+                    ["Excel. Жұмыс бетіндегі жолдар атауы қалай белгіленеді?", ["Араб цифрларымен (1, 2, 3...)", "Латын әріптерімен (A, B, C...)", "Рим цифрларымен (I, II, III...)", "Кириллица әріптерімен (А, Б, В...)", "Арнайы таңбалармен"], 0, "Жолдар (строки) 1-ден бастап сандармен нөмірленеді."],
+                    ["Excel. Жұмыс бетіндегі бағандар атауы қалай белгіленеді?", ["Латын әріптерімен (A, B, C...)", "Араб цифрларымен (1, 2, 3...)", "Рим цифрларымен", "Кириллица әріптерімен", "Грек әріптерімен"], 0, "Бағандар (столбцы) латын алфавитінің әріптерімен белгіленеді."],
+                    ["Excel-де бүкіл парақты ерекшелеу үшін не басылады?", ["Ctrl + A", "Ctrl + C", "Ctrl + Z", "Shift + S", "Alt + F4"], 0, "Ctrl+A немесе сол жақ жоғарғы бұрыштағы үшбұрышты басу бүкіл парақты ерекшелейді."],
+                    ["Excel бағдарламасында «Выход» (Жабу) командасын шақыру пернелері:", ["Alt + F4", "Ctrl + N", "Ctrl + O", "F1", "Shift + Del"], 0, "Alt+F4 белсенді бағдарлама терезесін жабады."],
+                    ["Excel-де (C5:C15) диапазонындағы бос емес ұяшықтар санын анықтайтын функция:", ["=СЧЁТЗ(C5:C15)", "=СУММ(C5:C15)", "=МАКС(C5:C15)", "=СРЗНАЧ(C5:C15)", "=МИН(C5:C15)"], 0, "СЧЁТЗ (COUNTA) диапазондағы бос емес ұяшықтарды санайды."],
+                    ["Excel. Бағанды толығымен белгілеу пернелер комбинациясы:", ["Ctrl + Space (Пробел)", "Shift + Space", "Ctrl + A", "Alt + Enter", "Ctrl + B"], 0, "Ctrl+Space — бағанды, Shift+Space — жолды толық белгілейді."],
+                    ["Excel. Тік төртбұрыш құрайтын ұяшықтар тобын қалай атайды?", ["Диапазон (блок)", "Формула", "Макрос", "Кесте басы", "Баған"], 0, "Мысалы: A1:C5 — тік төртбұрышты ұяшықтар диапазоны."],
+                    ["MS Excel электронды кестелеріндегі формула құрамына не енбейді?", ["Мәтіндік түсініктеме (Сурет/Анимация)", "Ұяшық адрестері", "Сандар", "Функциялар", "Арифметикалық операторлар"], 0, "Формула '=' белгісінен басталып, сандар, адрестер, функциялар мен операторлардан тұрады."],
+                    ["MS Excel. C4 ұяшығы нені білдіреді?", ["C бағаны мен 4-ші жолдың қиылысы", "C жолы мен 4-ші бағанның қиылысы", "Тек 4-ші жол", "Тек C бағаны", "4-ші парақ"], 0, "Ұяшық адресі алдымен баған әрпімен, содан соң жол нөмірімен жазылады."],
+                    ["Excel-дегі график (диаграмма) түрлері:", ["Гистограмма, дөңгелек, сызықтық, нүктелік", "Тек дөңгелек", "Тек кестелік", "Тек мәтіндік", "Жоғарыдағылардың ешқайсысы"], 0, "Excel деректерді визуализациялау үшін көптеген диаграмма түрлерін ұсынады."],
+                    ["Excel-де мәліметтер базасындағы жазба (запись) деген не?", ["Кестенің бір жолы (қатары)", "Кестенің бір бағаны", "Тек бір ұяшық", "Формула", "Диаграмма"], 0, "Бір жол бір объекті туралы толық жазбаны білдіреді."],
+                    ["Excel-де санды пайыздық қатынаста беру үшін:", ["Формат ячеек -> Процентный (%) батырмасын басу", "Санды 10-ға бөлу", "F1 пернесін басу", "Файлды қайта сақтау", "Қаріп түсін өзгерту"], 0, "«Басты» (Главная) қойындысындағы % белгісі санды пайыздық пішімге келтіреді."],
+                    ["MS Excel-де анықтаманы (Справка) қай пернемен шақырады?", ["F1", "F2", "F5", "F12", "Esc"], 0, "F1 пернесі көптеген бағдарламаларда анықтаманы ашады."],
+                    ["EXCEL. Абсолютті адрес мәніне сәйкес келетін өрнекті көрсетіңіз:", ["$A$1", "A1", "$A1", "A$1", "A:1"], 0, "Абсолютті сілтемеде бағанның да, жолдың да алдына '$' белгісі қойылады."],
+                    ["A6 ұяшығында A1:A5 ұяшықтарының қосындысын алу формуласы:", ["=СУММ(A1:A5)", "=СУММ(A1-A5)", "СУММ(A1:A5)", "=СРЗНАЧ(A1:A5)", "=A1*A5"], 0, "Қосындыны табу үшін =СУММ(диапазон) функциясы қолданылады."],
+                    ["MS Excel жұмыс кітабының заманауи кеңейтілуі:", [".xlsx", ".docx", ".pptx", ".accdb", ".pdf"], 0, "Excel 2007-ден бастап файлдар .xlsx кеңейтілуімен сақталады."],
+                    ["MS Excel. Файлды ашу (Открыть) командасының пернелер комбинациясы:", ["Ctrl + O", "Ctrl + S", "Ctrl + P", "Ctrl + N", "Ctrl + W"], 0, "Ctrl+O — ашу, Ctrl+N — жаңа файл құру, Ctrl+S — сақтау."],
+                    ["Формуланың дұрыс жазылуын көрсетіңіз:", ["=A1+B1", "A1+B1=", "A1+B1", "+A1=B1", "=A1;B1"], 0, "Excel-де кез келген формула міндетті түрде '=' белгісінен басталуы керек."],
+                    ["MS Excel-де бетті жою жолы:", ["Беттің атын оң жақ батырмамен басып -> Удалить (Жою)", "Ctrl+D басу", "Беттегі мәтінді өшіру", "F5 пернесін басу", "Терезені жабу"], 0, "Төменгі бет қойындысының контекстік мәзірінде «Жою» командасы бар."],
+                    ["Электрондық кестедегі адрес нені көрсетеді?", ["Баған мен жолдың қиылысындағы ұяшықтың орнын", "Файлдың өлшемін", "Компьютердің IP адресін", "Қаріптің атын", "Принтер нөмірін"], 0, "Ұяшық адресі (мысалы, D5) оның кестедегі координатасын білдіреді."],
+                    ["MS Excel электрондық кестесінде адрестеудің (сілтеме) түрлері:", ["Салыстырмалы, абсолютті, аралас", "Тек салыстырмалы", "Тек тік және көлденең", "Динамикалық және статикалық", "Сыртқы және ішкі"], 0, "Үш түрі бар: A1 (салыстырмалы), $A$1 (абсолютті), $A1 немесе A$1 (аралас)."],
+                    ["Электрондық кестенің негізгі (ең кіші) элементі:", ["Ұяшық (Ячейка)", "Парақ", "Кітап", "Жол", "Баған"], 0, "Деректер мен формулалар тікелей ұяшықтарға енгізіледі."],
+                    ["Электрондық кестеде ұяшықтар блогы (диапазоны) қалай белгіленеді?", ["A1:B5", "A1-B5", "A1+B5", "A1;B5", "A1/B5"], 0, "Диапазонның басы мен соңы қос нүкте (:) арқылы бөлінеді."],
+                    ["MS Excel-де ұяшықтың салыстырмалы адресі деген не?", ["Формуланы көшіргенде орналасуына қарай автоматты түрде өзгеретін адрес", "Ешқашан өзгермейтін адрес", "Тек $ белгісі бар адрес", "Қате адрес", "Файл аты"], 0, "Мысалы: B2 формуласын төмен көшіргенде B3 болып өзгереді."],
+                    ["$C8 ұяшық адресінің түрі қандай?", ["Аралас адрес (бағаны бекітілген)", "Абсолютті адрес", "Салыстырмалы адрес", "Қате адрес", "Диапазон"], 0, "Тек C бағанының алдында '$' тұрғандықтан, бұл аралас сілтеме."],
+                    ["H5 ұяшығында =$B$5*V5 формуласы жазылған. H7 ұяшығына көшірсек қалай өзгереді?", ["=$B$5*V7", "=$B$7*V7", "=$B$5*V5", "=B5*V7", "=$B$7*V5"], 0, "$B$5 абсолютті болғандықтан өзгермейді, ал V5 екі жол төмен түсіп V7 болады."],
+                    ["C1 ұяшығында =A$1*B1 формуласы жазылған. D1 ұяшығына көшірсек қалай өзгереді?", ["=B$1*C1", "=A$1*C1", "=B$2*C2", "=A$1*B1", "=C$1*D1"], 0, "Бір баған оңға жылжығанда A->B, B->C болады; 1-жол бекітілген."],
+                    ["C3 ұяшығында =$A1*$B1 формуласы жазылған. C4 ұяшығына көшірсек қалай өзгереді?", ["=$A2*$B2", "=$A1*$B1", "=$B2*$C2", "=$A3*$B3", "=A2*B2"], 0, "Бағандар бекітілген, жол бір қатар төмен түсіп 2 болады."],
+                    ["Екі ұяшықтың (A1 және B1) көбейтіндісін табу формуласы:", ["=A1*B1", "=A1xB1", "=A1+B1", "=A1:B1", "A1*B1"], 0, "Excel-де көбейту амалы '*' (жұлдызша) таңбасымен жазылады."],
+                    ["B1:D3 ұяшықтар тобы ерекшеленген. Бұл топта неше ұяшық бар?", ["9 ұяшық", "6 ұяшық", "3 ұяшық", "12 ұяшық", "8 ұяшық"], 0, "3 баған (B, C, D) × 3 жол (1, 2, 3) = 9 ұяшық."],
+                    ["Excel жұмыс парағының (лист) атын өзгерту үшін:", ["Парақ атын екі рет шертіп жаңа атау жазу", "Файлды қайта сақтау", "Ctrl+A басу", "Парақты өшіру", "F1 басу"], 0, "Төмендегі «Лист1» жазуын екі рет шертіп өзгертуге болады."],
+                    ["Кестеде: A1=3, B1=5, A2=6, B2=2. =СРЗНАЧ(A1:B1)+СУММ(A1:A2)-10 мәні:", ["3", "5", "4", "1", "6"], 0, "СРЗНАЧ(3;5)=4; СУММ(3;6)=9; 4+9-10 = 3."],
+                    ["Кестеде: A1=3, B1=5, A2=6, B2=2. =МАКС(A1:B2)+СУММ(A1:A2)-8 мәні:", ["7", "6", "5", "9", "4"], 0, "МАКС=6; СУММ(3;6)=9; 6+9-8 = 7."],
+                    ["Кестеде: A1=3, B1=5, A2=6, B2=2. =СУММ(B2;A1)+МИН(A1:B1)-СРЗНАЧ(A2:B2) мәні:", ["4", "3", "5", "2", "6"], 0, "СУММ(2;3)=5; МИН(3;5)=3; СРЗНАЧ(6;2)=4; 5+3-4 = 4."],
+                    ["Кестеде: A1=3, B1=5, A2=6, B2=2. =МИН(A1:B1)*СРЗНАЧ(A2:B2)+МАКС(B1:B2) мәні:", ["17", "15", "14", "19", "12"], 0, "МИН=3; СРЗНАЧ=4; МАКС=5; 3*4+5 = 17."],
+                    ["Кестеде: A1=3, B1=5, A2=6, B2=2. =СРЗНАЧ(A2:B2)+МАКС(B1:B2)+СРЗНАЧ(A1:B2) мәні:", ["13", "12", "11", "14", "10"], 0, "СРЗНАЧ(6;2)=4; МАКС(5;2)=5; СРЗНАЧ(3;5;6;2)=4; 4+5+4 = 13."],
+                    ["Кестеде: A1=3, B1=5, A2=6, B2=2. =ЕСЛИ(МАКС(A1:B2)>5; СУММ(B1:B2); МИН(A1:A2)) мәні:", ["7", "3", "6", "5", "2"], 0, "МАКС=6>5 (Ақиқат) болғандықтан СУММ(5;2)=7 шығады."],
+                    ["Кестеде: A1=3, B1=5, A2=6, B2=2. =ЕСЛИ(МИН(A1:B2)>5; СРЗНАЧ(B1:B2); МИН(A1:A2)) мәні:", ["3", "3.5", "6", "2", "5"], 0, "МИН=2>5 (Жалған) болғандықтан МИН(3;6)=3 шығады."],
+                    ["Кестеде: A1=3, B1=5, A2=6, B2=2. =ЕСЛИ(МИН(A1:B2)<=8; МАКС(A1:A2); СРЗНАЧ(A2:B2)) мәні:", ["6", "4", "3", "5", "2"], 0, "МИН=2<=8 (Ақиқат) -> МАКС(3;6)=6."],
+                    ["Кестеде: A1=3, B1=5, A2=6, B2=2. =ЕСЛИ(СУММ(A1:B2)=9; МАКС(A1:A2;B1); МИН(B1:B2;A1)) мәні:", ["2", "6", "3", "5", "9"], 0, "СУММ=16 (9-ға тең емес, Жалған) -> МИН(5;2;3)=2."],
+                    ["Кестеде: A1=3, B1=5, A2=6, B2=2. =ЕСЛИ(МИН(A1;B1:B2)<=6; МАКС(A1:A2;B1); СРЗНАЧ(B1:B2;A1)) мәні:", ["6", "3", "3.33", "5", "2"], 0, "МИН=2<=6 (Ақиқат) -> МАКС(3;6;5)=6."],
+                    ["Кестеде: A1=10, B1=6, A2=3, B2=1. =СРЗНАЧ(A1:B2)-СУММ(A2:B2) мәні:", ["1", "2", "3", "0", "4"], 0, "СРЗНАЧ(10;6;3;1)=5; СУММ(3;1)=4; 5-4 = 1."],
+                    ["Кестеде: A1=100, B1=60, C1=25, D1=15. =A1-B1-C1+D1 мәні:", ["30", "20", "40", "15", "0"], 0, "100 - 60 - 25 + 15 = 30."],
+                    ["Кестеде: A1=40, B1=30, C1=25, D1=15. =A1+B1-C1+D1 мәні:", ["60", "50", "45", "70", "55"], 0, "40 + 30 - 25 + 15 = 60."],
+                    ["Кестеде: A1:B3 мәндері {40,30,80,70,90,60}. =МАКС(A1:B3) мәні:", ["90", "80", "70", "60", "40"], 0, "Диапазондағы ең үлкен мән — 90."],
+                    ["Кестеде: A1=40, A2=80, A3=90, B1=30, B2=70, B3=60. =МАКС(A1:B3)-МИН(A1:A3) мәні:", ["50", "60", "40", "30", "20"], 0, "МАКС(A1:B3)=90; МИН(A1:A3)=40; 90-40 = 50."],
+                    ["Абсолютті сілтеме жасау үшін формула өңдеу кезінде қай перне қолданылады?", ["F4", "F1", "F2", "F7", "F11"], 0, "F4 пернесі ұяшық адресіне '$' белгілерін автоматты қояды."],
+                    ["MS Excel бағдарламасында ұяшықта «######» белгілері шықса, ол нені білдіреді?", ["Баған ені санды толық көрсетуге тарлық етеді", "Формулада синтаксистік қате бар", "Нөлге бөлу қатесі", "Бағдарлама істен шықты", "Файл жойылды"], 0, "Баған енін кеңейткенде сан дұрыс көрінеді."],
+                    ["Google компаниясының Microsoft Excel-ге балама бұлттық қызметі:", ["Google Sheets (Google Кестелер)", "Google Docs", "Google Slides", "Google Drive", "Google Meet"], 0, "Google Sheets — онлайн электрондық кестелер редакторы."],
+                    ["Деректерді кесте түрінде ұйымдастыруға және формулалармен есептеулер жүргізуге арналған БҚ:", ["Электрондық кесте (Excel, Calc)", "Мәтіндік редактор", "Графикалық редактор", "Антивирус", "Архиватор"], 0, "Электрондық кестелер экономикалық және статистикалық есептеулерге арналған."]
+                ]
+            },
+            {
+                id: 'sec3',
+                title: '3-нұсқа: MS Access және Деректер базасы (ДББЖ)',
+                desc: 'Реляциялық ДҚ, өрістер, жазбалар, сұраныстар (Like, *, ?), форма, есеп беру.',
+                icon: '🗄️',
+                color: 'from-sky-500 to-blue-600',
+                questions: [
+                    ["Access. Сөздің ортасындағы кез келген бір әріпті немесе таңбаны алмастыру үшін қандай символ қолданылады?", ["? (сұрақ белгісі)", "* (жұлдызша)", "# (тор)", "& (амперсанд)", "! (леп белгісі)"], 0, "'?' — бір символды, '*' — кез келген символдар тізбегін білдіреді."],
+                    ["Деректер базасын басқару жүйесі (ДББЖ) дегеніміз не?", ["Деректер базасын құруға, сақтауға, өңдеуге және іздеуге арналған бағдарламалық кешен", "Тек мәтін теруге арналған редактор", "Компьютерді басқаратын операциялық жүйе", "Антивирустық бағдарлама", "Сурет салу бағдарламасы"], 0, "MS Access, Oracle, MySQL, PostgreSQL — танымал ДББЖ-лар."],
+                    ["Сақталынған ақпараттың сипатына қарай деректер базасы қалай бөлінеді?", ["Фактографиялық және құжаттық", "Тек ішкі және сыртқы", "Желілік және жергілікті", "Мәтіндік және кестелік", "Ашық және жабық"], 0, "Фактографиялық (қысқаша нақты мәліметтер) және құжаттық (көлемді мәтіндер, мультимедиа)."],
+                    ["MS Access. Есеп берудің (Отчет) міндеті:", ["Деректерді қағазға басып шығаруға ыңғайлы түрде безендіру және шығару", "Деректерді өшіру", "Кестелер арасында байланыс орнату", "Формулаларды жасыру", "Вирустан қорғау"], 0, "Есеп беру (Отчет) ақпаратты баспаға дайындауға арналған."],
+                    ["MS Access. Реляциялық деректер қоры қандай түрде көрсетілген?", ["Өзара байланысқан кестелер түрінде", "Ағаш (иерархиялық) түрінде", "Граф (желілік) түрінде", "Мәтіндік құжат түрінде", "Слайд түрінде"], 0, "Реляциялық модельде ақпарат екі өлшемді кестелерде сақталады."],
+                    ["Қатаң анықталған пішімде ұсынылған, объектілер туралы қысқаша мәліметтерден тұратын деректер базасы:", ["Фактографиялық", "Құжаттық", "Таратылған", "Бұлттық", "Графикалық"], 0, "Мысалы: кітапхана картотекасы, қызметкерлер тізімі."],
+                    ["Әр түрлі типтегі (мәтіндік, графикалық, дыбыстық, мультимедиалық) кең көлемдегі мәліметтерден тұратын ДБ:", ["Құжаттық", "Фактографиялық", "Қарапайым", "Статикалық", "Сызықтық"], 0, "Құжаттық ДБ-да толық мәтіндер мен мультимедиалық құжаттар сақталады."],
+                    ["Барлық мәліметтер бір компьютерде сақталатын деректер базасы қалай аталады?", ["Орталықтандырылған (Локальная)", "Таратылған (Распределенная)", "Бұлттық", "Ғаламдық", "Гибридті"], 0, "Орталықтандырылған ДБ бір ғана компьютерде орналасады."],
+                    ["MS Access-те өңделетін файлдың кеңейтілуі:", [".accdb (немесе .mdb)", ".xlsx", ".docx", ".pptx", ".pdf"], 0, "Қазіргі MS Access деректер қоры файлдары .accdb кеңейтілуін қолданады."],
+                    ["Access-те сұрыптау (Сортировка) не үшін арналған?", ["Деректерді өсу немесе кему ретімен орналастыру үшін", "Деректерді жою үшін", "Жаңа кесте құру үшін", "Сурет кірістіру үшін", "Файлды баспаға жіберу үшін"], 0, "Сұрыптау мәліметтерді алфавит, сан немесе күн бойынша реттейді."],
+                    ["Компьютерлік желіде ақпараттың әр түрлі бөліктері бөлек компьютерлерде сақталатын ДБ:", ["Таратылған (Распределенная)", "Орталықтандырылған", "Фактографиялық", "Жергілікті", "Оқшауланған"], 0, "Таратылған ДБ бірнеше серверде/компьютерде сақталады."],
+                    ["Access-те қолданылмайтын дерек түрін көрсетіңіз:", ["Формула (немесе Диаграмма)", "Мәтіндік", "Сандық", "Мерзім/уақыт", "Логикалық"], 0, "Access өріс типтері: Мәтіндік, MEMO, Сандық, Ақшалық, Логикалық, Есептегіш, OLE, т.б."],
+                    ["Access. Формаларды құру режимінің ең қарапайымы қайсы?", ["Автоформа (Мастер форм)", "Конструктор", "SQL режимі", "Макрос", "Код редакторы"], 0, "Автоформа / Шебер (Мастер) форманы бірнеше қадаммен автоматты құрады."],
+                    ["Реляциялық деректер базасында кестенің қатарлары (жолдары) қалай аталады?", ["Жазба (Запись)", "Өріс (Поле)", "Кілт", "Байланыс", "Атрибут"], 0, "Жолдар — жазбалар, бағандар — өрістер."],
+                    ["Реляциялық деректер базасында кестенің бағандары қалай аталады?", ["Өріс (Поле)", "Жазба (Запись)", "Индекс", "Макрос", "Отчет"], 0, "Әр баған (өріс) белгілі бір дерек типіне ие."],
+                    ["MS Access-тің қай объектісі басқа кестелерден алынған өрістерден виртуалды кестелерді құруға мүмкіндік береді?", ["Сұраныс (Запрос)", "Форма", "Есеп беру", "Макрос", "Модуль"], 0, "Сұраныс қажетті шарт бойынша деректерді іріктеп алады."],
+                    ["«Иә/жоқ» немесе «ақиқат/жалған» деген екі мәнді қабылдайтын өріс типі:", ["Логикалық", "Сандық", "Ақшалық", "Мәтіндік", "Есептегіш"], 0, "Логикалық тип (Yes/No) тек екі күйді сақтайды."],
+                    ["Access-те қалып (Форма) не үшін арналған?", ["Деректерді ыңғайлы енгізу, қарау және өңдеу үшін", "Тек қағазға басып шығару үшін", "Байланыс сызбасын салу үшін", "Антивирус қосу үшін", "Мәтінді аудару үшін"], 0, "Форма пайдаланушы интерфейсі ретінде қызмет етеді."],
+                    ["Access-те өрісті автоматты түрде нөмірлейтін дерек типі:", ["Есептегіш (Счетчик)", "Сандық", "Мерзім/уақыт", "Логикалық", "Гиперсілтеме"], 0, "Есептегіш әр жаңа жазбаға бірегей реттік нөмір береді."],
+                    ["MS Access-те кестелер арасында байланыс орнату терезесі:", ["Схема данных (Деректер сызбасы)", "Параметры", "Сортировка", "Конструктор отчетов", "Буфер обмена"], 0, "Деректер сызбасында кілттік өрістер арқылы 1:1, 1:M байланыстары орнатылады."],
+                    ["ACCESS. MEMO (Ұзын мәтін) өрісі қандай өріс?", ["Ұзын мәтіндік ақпаратты (65 535 символға дейін) сақтайтын өріс", "Тек сандар сақтайтын өріс", "Күн мен уақыт өрісі", "Суреттерді сақтайтын өріс", "Автоматты нөмірлеу өрісі"], 0, "Қысқа мәтін 255 символмен шектелсе, MEMO үлкен мәтіндерге арналған."],
+                    ["«Фамилия» алаңындағы «К» әрпінен басталатын тектерді іріктеп алу критерийі:", ["Like \"К*\"", "Like \"*К\"", "Like \"?К\"", "=К", "Like \"*К*\""], 0, "Жұлдызша (*) «К» әрпінен кейін кез келген символдар болуы мүмкін екенін білдіреді."],
+                    ["MS Access. Өріс аты «дәрі-дәрмектің саны» болса, қандай тип таңдалады?", ["Сандық (Числовой)", "Мерзім/уақыт", "Логикалық", "Гиперсілтеме", "OLE"], 0, "Саны, жасы, балы сияқты мәндер сандық типте сақталады."],
+                    ["Сұраныста фамилиясы белгілі бір әріпке аяқталатын адамды табу үшін:", ["Like \"*а\"", "Like \"а*\"", "Like \"а?\"", "Len(10)", "Count(*)"], 0, "'*а' шарты соңғы әрпі 'а' болатын барлық сөздерді табады."],
+                    ["Сұраныста фамилиясы 10 символдан тұратын адамды табу шарты:", ["Like \"??????????\" (10 сұрақ белгісі)", "Like \"*10*\"", "Like \"10*\"", "Between 1 And 10", "Sum(10)"], 0, "10 дана '?' таңбасы дәл 10 символдан тұратын жолды іріктейді."],
+                    ["Сұраныста фамилиясының 5-ші символы «а» болатын адамды табу шарты:", ["Like \"????а*\"", "Like \"а????\"", "Like \"*а*\"", "Like \"?а*\"", "Like \"5а*\""], 0, "Алдында 4 сұрақ белгісі, 5-ші орында 'а', соңында '*'."],
+                    ["Параметрлі сұраныс құру үшін қандай жақша қолданылады?", ["Тік жақша [ ]", "Дөңгелек жақша ( )", "Фигуралы жақша { }", "Бұрышты жақша < >", "Жақша қолданылмайды"], 0, "Мысалы: [Қаланы енгізіңіз] — сұранысты іске қосқанда сұхбат терезесі шығады."],
+                    ["MS Access кестесінде өрістен өріске (келесі ұяшыққа) өту пернесі:", ["Tab", "Esc", "Shift", "Ctrl", "Print Screen"], 0, "Tab пернесі кесте өрістері арасында жылдам ауысуға мүмкіндік береді."],
+                    ["Кестеде: Ф.И.О, Пол, Возраст, Клуб, Спорт бағандары және 6 адамның деректері бар. Неше жазба бар?", ["6 жазба", "5 жазба", "7 жазба", "30 жазба", "1 жазба"], 0, "Тақырып жолы саналмайды; 6 адам = 6 жазба."],
+                    ["Кестеде: №, Ф.И.О, Пол, Возраст, Клуб, Спорт бағандары бар. Неше өріс бар?", ["6 өріс", "5 өріс", "7 өріс", "4 өріс", "3 өріс"], 0, "Кестедегі әрбір баған бір өріс (поле) болып есептеледі."],
+                    ["Кесте құрудың қай режимінде өрістің типі мен қасиеттері өзгертіледі?", ["Конструктор режимінде", "Кесте режимінде", "Алдын ала қарау режимінде", "Есеп беру режимінде", "Баспа режимінде"], 0, "Конструкторда өріс аты, дерек типі және өлшемі сияқты параметрлер бапталады."],
+                    ["MS Access-тің ең негізгі (басты) объектісі:", ["Кесте (Таблица)", "Форма", "Сұраныс", "Есеп беру", "Макрос"], 0, "Барлық деректер кестелерде сақталады; басқа объектілер кесте негізінде жұмыс істейді."],
+                    ["Access ДББЖ-де автоматты түрде орындалатын әрекеттер жиынтығын қалай атайды?", ["Макрос", "Кесте", "Өріс", "Жазба", "Индекс"], 0, "Макростар қайталанатын командаларды автоматтандырады."],
+                    ["MS Access объектісіне не жатпайды?", ["Диаграмма / Слайд", "Кесте", "Сұраныс", "Форма", "Есеп беру"], 0, "Access объектілері: Кесте, Сұраныс, Форма, Есеп беру, Макрос, Модуль."],
+                    ["MS Access. Өсу бойынша сұрыпталған мысалды көрсетіңіз:", ["1, 5, 12, 20", "20, 12, 5, 1", "Я, Ю, Э, А", "10, 2, 8, 1", "Б, А, В, Г"], 0, "Өсу бойынша — кішіден үлкенге қарай реттелу."],
+                    ["Деректер базасындағы әрбір жазбаны бірегей анықтайтын өріс:", ["Кілттік өріс (Первичный ключ)", "Мәтіндік өріс", "Бос өріс", "Логикалық өріс", "Қосымша өріс"], 0, "Бастапқы кілт мәндері қайталанбайды және бос болмайды."],
+                    ["Деректер қорының негізгі модельдері:", ["Реляциялық, иерархиялық, желілік", "Тек мәтіндік", "Сызықтық және дөңгелек", "Ашық және жабық", "Ішкі және сыртқы"], 0, "Бүгінгі күні реляциялық модель ең көп қолданылады."],
+                    ["OLE объектісі өрісінде не сақтауға болады?", ["Суреттер, дыбыс, Word/Excel құжаттары", "Тек бүтін сандар", "Тек Иә/Жоқ мәндері", "Тек күн мен уақыт", "Тек гиперсілтемелер"], 0, "OLE басқа бағдарламаларда жасалған объектілерді енгізуге мүмкіндік береді."],
+                    ["Ақшалық (Денежный) тип не үшін қолданылады?", ["Баға, жалақы сияқты қаржылық мәндерді дәл сақтау үшін", "Тек мәтін жазу үшін", "Сурет салу үшін", "Нөмірлеу үшін", "Күнді белгілеу үшін"], 0, "Валюта белгісімен және дәл есептеулермен жұмыс істейді."],
+                    ["Access-те гиперсілтеме (Гиперссылка) типі не сақтайды?", ["Веб-беттер мен файлдарға апаратын сілтеме адрестерін", "Тек сандарды", "Мәтіндік есепті", "Сұрыптау шартын", "Логикалық мәнді"], 0, "Сілтемені басқанда браузер немесе тиісті файл ашылады."],
+                    ["SQL дегеніміз не?", ["Құрылымдық сұраныстар тілі (Structured Query Language)", "Жүйелік операциялық бағдарлама", "Желілік кабель түрі", "Графикалық редактор", "Вирус түрі"], 0, "SQL реляциялық деректер қорларымен жұмыс істеуге арналған стандартты тіл."],
+                    ["Кестедегі қайталанбайтын, бос болмайтын байланыс кілті:", ["Primary Key (Негізгі кілт)", "Foreign Key", "Index", "Caption", "Default Value"], 0, "Primary Key жазбалардың бірегейлігін қамтамасыз етеді."],
+                    ["Бір кестедегі кілттік өріс екінші кестеде қолданылса, ол қалай аталады?", ["Сыртқы кілт (Foreign Key)", "Ішкі кілт", "Жабық кілт", "Мәтіндік кілт", "Жойылған кілт"], 0, "Сыртқы кілт кестелер арасындағы байланысты орнатады."],
+                    ["Like \"A*\" сұранысы нені шығарады?", ["«А» әрпінен басталатын барлық жазбаларды", "«А» әрпіне аяқталатын жазбаларды", "«А» әрпі жоқ жазбаларды", "Тек бір «А» әрпін", "Соңғы жазбаны"], 0, "А-дан кейінгі жұлдызша кез келген жалғауды білдіреді."],
+                    ["MS Access бағдарламасында «Сүзгі» (Фильтр) не үшін керек?", ["Белгілі бір шартқа сай келетін жазбаларды уақытша көрсету үшін", "Кестені өшіру үшін", "Бағдарламаны жабу үшін", "Сурет кірістіру үшін", "Өріс атын өзгерту үшін"], 0, "Сүзгі деректерді өшірмей, тек қажеттілерін экранда қалдырады."],
+                    ["Деректер базасының тұтастығы (Целостность данных) нені білдіреді?", ["Кестелер арасындағы байланыстардың дұрыс және қайшылықсыз сақталуы", "Файлдың өлшемін кішірейту", "Бағдарламаны жылдамдату", "Дискіні тазалау", "Қаріп түсін өзгерту"], 0, "Байланысқан кестелерде кездейсоқ қате немесе жою болмауын қадағалайды."],
+                    ["Access-те екі кестенің ең жиі кездесетін байланыс түрі:", ["Біреуден-көпке (1:М)", "Нөлден-біреуге", "Тек көптен-нөлге", "Байланыс болмайды", "Тек циклдік"], 0, "Мысалы: бір топта (1) көптеген студент (M) оқиды."],
+                    ["Деректер қорына ақпаратты сыртқы Excel файлынан көшіру процесі:", ["Импорттау", "Экспорттау", "Архивтеу", "Дефрагментация", "Форматтау"], 0, "Импорт — басқа форматтан дерек алу, Экспорт — басқа форматқа шығару."],
+                    ["Мәліметтер базасында «Маска ввода» (Енгізу маскасы) не үшін қолданылады?", ["Деректерді белгілі бір үлгі бойынша (мысалы, телефон нөмірі) енгізу үшін", "Файлға пароль қою үшін", "Деректерді жасыру үшін", "Сұранысты өшіру үшін", "Кестені басу үшін"], 0, "Мысалы: +7 (___) ___-__-__ пішімі."],
+                    ["MS Access. Тек қағазға шығару үшін деректерді топтап, қорытынды есептейтін объект:", ["Есеп беру (Отчет)", "Кесте", "Форма", "Сұраныс", "Макрос"], 0, "Отчет баспаға арналған дайын құжатты қалыптастырады."]
+                ]
+            },
+            {
+                id: 'sec4',
+                title: '4-нұсқа: Желілер, IP адрестер және Қауіпсіздік',
+                desc: 'LAN/MAN/WAN, топологиялар, кабельдер, IP класс A/B/C, криптография, Вижинер шифры.',
+                icon: '🌐',
+                color: 'from-amber-500 to-orange-500',
+                questions: [
+                    ["Әлемдегі алғашқы компьютерлік желі қалай аталды?", ["ARPANET", "Internet", "Intranet", "Ethernet", "Wi-Fi"], 0, "ARPANET 1969 жылы АҚШ-та (DARPA агенттігі) құрылды."],
+                    ["Желілік карта (адаптер) ол:", ["Компьютерді желіге нақты қосып, деректер алмасуын қамтамасыз ететін құрылғы", "Мәтіндік файл", "Принтер түрі", "Бейнекарта", "Қатты диск"], 0, "Желілік адаптерге RJ-45 коннекторы бар желілік кабель қосылады."],
+                    ["Желіде компьютерлер бір орталық қондырғы (коммутатор/хаб) арқылы байланысқан топология:", ["Жұлдызша (Звезда / Star)", "Шина (Bus)", "Сақина (Ring)", "Толық байланысты", "Гибридті"], 0, "Жұлдызша топологиясында барлық құрылғылар орталық түйінге жалғанады."],
+                    ["Желіде компьютерлер шеңбер бойымен тізбектеліп байланысқан топология:", ["Сақина (Кольцо / Ring)", "Жұлдызша", "Шина", "Ағаш", "Тор"], 0, "Деректер бір компьютерден келесісіне сақина бойымен беріледі."],
+                    ["Компьютерлік желі ұйымдастыру үшін аз дегенде неше компьютер болуы керек?", ["2 компьютер", "1 компьютер", "5 компьютер", "10 компьютер", "100 компьютер"], 0, "Желі ең кем дегенде екі құрылғының өзара байланысынан құралады."],
+                    ["Желіде компьютерлер бір ортақ магистральдық кабель бойымен байланысқан топология:", ["Шина (Bus)", "Жұлдызша", "Сақина", "Ұяшықты", "Сызықсыз"], 0, "Шина топологиясында барлық компьютерлер бір кабельге қосылады."],
+                    ["LAN аббревиатурасының мағынасы:", ["Local Area Network — Жергілікті желі", "Large Area Network", "Long Access Network", "Light Area Network", "Local Access Node"], 0, "Бір ғимарат немесе офис ішіндегі компьютерлерді біріктіреді."],
+                    ["MAN аббревиатурасының мағынасы:", ["Metropolitan Area Network — Қалалық (аймақтық) желі", "Main Area Network", "Medium Access Network", "Mobile Area Network", "Modern Area Network"], 0, "Бір қала аумағындағы мекемелерді байланыстырады."],
+                    ["WAN аббревиатурасының мағынасы:", ["Wide Area Network — Ғаламдық (ауқымды) желі", "Wireless Area Network", "Web Access Network", "Work Area Network", "Window Area Network"], 0, "Қалалар мен мемлекеттерді біріктіретін ең үлкен желі (мысалы, Интернет)."],
+                    ["Негізгі үш желі топологиясын көрсетіңіз:", ["Шина, Жұлдызша, Сақина", "Шеңбер, Тікбұрыш, Үшбұрыш", "Сымды, Сымсыз, Оптикалық", "LAN, MAN, WAN", "HTTP, FTP, DNS"], 0, "Бұл компьютерлік желілердің үш классикалық базалық топологиясы."],
+                    ["Ресурстардың көзі болып саналатын, қызмет көрсететін компьютер:", ["Сервер", "Клиент", "Модем", "Хаб", "Сканер"], 0, "Сервер ресурстарды басқа компьютерлерге (клиенттерге) ұсынады."],
+                    ["Орталық мыс өзектен және экрандаушы тордан тұратын кабель:", ["Коаксиалды кабель", "Оптикалық талшық", "Бұралған жұп (Витая пара)", "USB кабель", "HDMI кабель"], 0, "Коаксиалды кабель жоғары жиілікті сигналдарды беруге арналған."],
+                    ["Ақпаратты жарық импульстері арқылы аса жоғары жылдамдықпен тасымалдайтын кабель:", ["Талшықты-оптикалық кабель (Оптоволокно)", "Коаксиалды кабель", "Бұралған жұп", "Телефон сымы", "Аудио кабель"], 0, "Оптикалық кабель электромагниттік кедергілерге төзімді және өте жылдам."],
+                    ["Бір-біріне оралған мыс сымдар жұптарынан тұратын ең танымал желі кабелі:", ["Бұралған жұп (Витая пара / Twisted pair)", "Коаксиалды кабель", "Оптикалық талшық", "VGA", "Power кабель"], 0, "Қазіргі жергілікті желілерде (Ethernet) ең жиі қолданылатын кабель."],
+                    ["Ping командасы не үшін қолданылады?", ["Желідегі басқа компьютермен байланыстың бар-жоғын және кідірісті тексеру үшін", "Файлды өшіру үшін", "Компьютерді өшіру үшін", "Вирусты жою үшін", "IP адресті өзгерту үшін"], 0, "Ping ICMP пакеттерін жіберіп, жауап уақытын тексереді."],
+                    ["123.102.02.104 IP мекенжайы қандай классқа жатады?", ["A класы (1–126)", "B класы (128–191)", "C класы (192–223)", "D класы (224–239)", "E класы (240–255)"], 0, "Бірінші октеті 123 (1–126 аралығы), сондықтан A класы."],
+                    ["150.75.20.10 IP мекенжайы қандай классқа жатады?", ["B класы (128–191)", "A класы", "C класы", "D класы", "E класы"], 0, "Бірінші октеті 150 (128–191 аралығы) -> B класы."],
+                    ["192.168.1.10 IP мекенжайы қандай классқа жатады?", ["C класы (192–223)", "A класы", "B класы", "D класы", "E класы"], 0, "Бірінші октеті 192 (192–223 аралығы) -> C класы."],
+                    ["225.0.0.1 IP мекенжайы қандай классқа жатады?", ["D класы (224–239)", "A класы", "B класы", "C класы", "E класы"], 0, "D класы мультикаст (топтық хабар тарату) үшін қолданылады."],
+                    ["250.0.0.1 IP мекенжайы қандай классқа жатады?", ["E класы (240–255)", "A класы", "B класы", "C класы", "D класы"], 0, "E класы ғылыми зерттеулер мен резервке арналған."],
+                    ["B класты желі: 131.75.30.10 IP мекенжайының қай бөлігі желілік адреске жатады?", ["131.75", "131", "131.75.30", "30.10", "10"], 0, "B класында алғашқы екі октет желілік адрес, соңғы екеуі хост адресі."],
+                    ["B класты желі: 150.75.20.10 IP мекенжайының қай бөлігі хост адресіне жатады?", ["20.10", "150.75", "10", "75.20.10", "150"], 0, "B класында соңғы екі октет (20.10) хост бөлігі болады."],
+                    ["C класты желі: 192.168.1.10 IP мекенжайының қай бөлігі желілік адреске жатады?", ["192.168.1", "192.168", "192", "1.10", "10"], 0, "C класында алғашқы үш октет желілік адресті білдіреді."],
+                    ["C класты желі: 199.168.20.204 IP мекенжайының қай бөлігі хост адресіне жатады?", ["204", "20.204", "199.168.20", "199.168", "199"], 0, "C класында тек соңғы октет (204) хост адресіне жатады."],
+                    ["A класты желі: 125.102.02.104 IP мекенжайының қай бөлігі желілік адреске жатады?", ["125", "125.102", "125.102.02", "102.02.104", "104"], 0, "A класында тек бірінші октет желілік адрес."],
+                    ["A класты желі: 122.102.02.14 IP мекенжайының қай бөлігі хост адресіне жатады?", ["102.02.14", "122", "122.102", "02.14", "14"], 0, "A класында соңғы үш октет хост адресіне тиесілі."],
+                    ["Домендік аттар жүйесінің (DNS) негізгі мақсаты қандай?", ["Домендік атауларды IP мекенжайларға түрлендіру", "Файлдарды тасымалдау", "Пошта жіберу", "Мәтін теру", "Сурет өңдеу"], 0, "DNS мысалы google.com атауын компьютерге түсінікті IP-ге айналдырады."],
+                    ["HTTP хаттамасы қандай мақсатта қолданылады?", ["Веб-беттерді (гипермәтіндік құжаттарды) тасымалдау үшін", "Файлдарды жүктеу үшін", "Пошта алу үшін", "Қашықтан басқару үшін", "Баспаға шығару үшін"], 0, "HTTP/HTTPS — веб-шолғыш пен сервер арасындағы негізгі хаттама."],
+                    ["FTP хаттамасы не үшін қолданылады?", ["Жергілікті және қашықтағы компьютерлер арасында файлдарды тасымалдау үшін", "Веб-бетті ашу үшін", "Чатта сөйлесу үшін", "IP адресті бөлу үшін", "Дыбыс жазу үшін"], 0, "FTP — File Transfer Protocol."],
+                    ["URL: https://www.youtube.com. Жоғарғы деңгейлі доменді көрсетіңіз:", [".com", "www", "https", "youtube", "www.youtube"], 0, ".com — коммерциялық ұйымдарға арналған жоғарғы деңгейлі домен."],
+                    [".gov жоғары деңгейлі домені неге арналған?", ["Мемлекеттік (үкіметтік) органдарға", "Коммерциялық бизнеске", "Білім беру мекемелеріне", "Әскери ұйымдарға", "Жеке блогтарға"], 0, ".gov — Government (үкімет) сөзінен шыққан."],
+                    ["Провайдер дегеніміз:", ["Интернет желісіне қол жеткізу қызметін ұсынатын ұйым", "Компьютерлік вирус", "Операциялық жүйе", "Веб-сайт атауы", "Модем түрі"], 0, "Мысалы: Қазақтелеком, Beeline, Kcell."],
+                    ["Телефон желісі бойынша компьютерлерді байланыстыратын құрылғы:", ["Модем", "Принтер", "Сканер", "Плоттер", "Спикер"], 0, "Модем цифрлық сигналды аналогтыққа және керісінше түрлендіреді."],
+                    ["HTML (HyperText Markup Language) не болып табылады?", ["Веб-беттерді құруға арналған гипермәтіндік белгілеу тілі", "Деректер базасы", "Операциялық жүйе", "Антивирус", "Кестелік редактор"], 0, "HTML веб-беттің құрылымын анықтайды."],
+                    ["Ақпараттық қауіпсіздіктің 3 негізгі қағидаты (CIA үштігі):", ["Құпиялылық, Тұтастық, Қолжетімділік", "Жылдамдық, Сапа, Баға", "Ашу, Өңдеу, Сақтау", "Оқу, Жазу, Жою", "Іздеу, Көшіру, Басу"], 0, "Confidentiality, Integrity, Availability."],
+                    ["Ақпаратты заңсыз пайдаланушылардан қорғау үшін шифрлау әдістері туралы ғылым:", ["Криптография", "Криптоанализ", "Стеганография", "Биометрия", "Информатика"], 0, "Криптография ақпаратты кодтап қорғаумен айналысады."],
+                    ["Криптоанализ немен айналысады?", ["Кілтті білмей тұрып шифрланған мәтінді ашу (бұзу) әдістерімен", "Антивирус жасаумен", "Файлдарды архивтеумен", "Веб-сайт жасаумен", "Желі орнатумен"], 0, "Криптоаналитик шифрдың осал тұстарын зерттейді."],
+                    ["Вижинер шифры қандай шифрлар тобына жатады?", ["Полиалфавиттік (көпалфавитті) алмастыру шифры", "Моноалфавиттік", "Асимметриялық", "Хэштеу", "Сығу"], 0, "Бірнеше алфавиттік жолдарды кілт сөз арқылы қолданады."],
+                    ["Шифрлау және шифрды шешу үшін бірдей (жалғыз) кілт қолданылатын алгоритм:", ["Симметриялық шифрлау", "Асимметриялық шифрлау", "Қос кілтті шифрлау", "Хэш-функция", "Цифрлық қолтаңба"], 0, "Мысалы: AES, DES алгоритмдері."],
+                    ["Асимметриялық алгоритмдегі жеке (жабық) кілт не үшін пайдаланылады?", ["Шифрды шешу және цифрлық қолтаңба қою үшін", "Ашық тарату үшін", "Вирус тарату үшін", "Интернетті жылдамдату үшін", "Файлды сығу үшін"], 0, "Ашық кілтпен шифрланған хабарды тек жеке кілтпен ашуға болады."],
+                    ["Заңды иеге пара беру, шантаж, қорқыту арқылы парольді алу қандай қауіп түрі?", ["Әлеуметтік инженерия / Адам факторы", "Техникалық ақау", "Табиғи апат", "Вирус шабуылы", "Электр үзілуі"], 0, "Техникадан емес, адам психологиясына әсер ету арқылы дерек алу."],
+                    ["Компьютерлік вирустарды іздеп, анықтап және емдейтін бағдарлама:", ["Антивирус", "Архиватор", "Браузер", "Драйвер", "Компилятор"], 0, "Мысалы: Kaspersky, ESET NOD32, Windows Defender."],
+                    ["Құрылғыны шексіз жарнамалар мен қалқымалы терезелермен толтыратын зиянды БҚ:", ["Adware (Жарнамалық БҚ)", "Ransomware", "Worm", "Rootkit", "Keylogger"], 0, "Adware — жарнамалық модульдері бар қажетсіз бағдарламалар."],
+                    ["Бір желілік құрылғыдан екіншісіне байланысу ережелерінің жиынтығы:", ["Протокол (Хаттама)", "Топология", "Браузер", "Провайдер", "Сервер"], 0, "Мысалы: TCP/IP, HTTP, FTP."],
+                    ["TCP/IP протоколында хабарды немесе файлды пакеттерге бөлетін бөлік:", ["TCP (Transmission Control Protocol)", "IP", "DNS", "HTTP", "SMTP"], 0, "TCP деректерді пакеттерге бөліп, сенімді жеткізілуін бақылайды."],
+                    ["Электрондық пошта хаттарын жіберу үшін қолданылатын протокол:", ["SMTP", "HTTP", "FTP", "DNS", "ICMP"], 0, "SMTP — жіберу, POP3/IMAP — поштаны қабылдау."],
+                    ["Мәтіндік хабарламаларды нақты уақытта жіберетін хаттама (1988 ж.):", ["IRC (Internet Relay Chat)", "FTP", "SMTP", "DNS", "SSH"], 0, "IRC — алғашқы онлайн чат хаттамаларының бірі."],
+                    ["Серверсіз, шашыраңқы клиенттер арқылы файлдарды тарататын протокол:", ["P2P (BitTorrent)", "HTTP", "SMTP", "Telnet", "SNMP"], 0, "Peer-to-Peer желісінде әр қатысушы әрі клиент, әрі сервер."],
+                    ["1G ұялы байланыс стандарты алғаш қай жылы енгізілді?", ["1979–1981 жж.", "1991 ж.", "2001 ж.", "2010 ж.", "2020 ж."], 0, "1G аналогтық байланыс 1979 жылы Жапонияда іске қосылды."],
+                    ["2G (GSM) цифрлық ұялы байланыс стандарты алғаш қай жылы іске қосылды?", ["1991 ж.", "1979 ж.", "2005 ж.", "2012 ж.", "1980 ж."], 0, "2G цифрлық байланыс пен SMS хабарламаларды алып келді."]
+                ]
+            },
+            {
+                id: 'sec5',
+                title: '5-нұсқа: Бұлтты технологиялар, Мультимедиа, E-gov & ЖИ',
+                desc: 'IaaS/PaaS/SaaS, IoT, B2B/B2C/C2C/G2C, ЭЦҚ, eGov, AI құралдары (NotebookLM, Kahoot).',
+                icon: '🚀',
+                color: 'from-pink-500 to-rose-500',
+                questions: [
+                    ["Бұлтты есептеу (Cloud computing) дегеніміз не?", ["Интернет арқылы сұраныс бойынша есептеу ресурстары мен қызметтерін ұсыну", "Тек жеке компьютердегі папка", "Принтерді желіге қосу", "Вирустан қорғау әдісі", "Локальді дискіні пішімдеу"], 0, "Деректер мен бағдарламалар қашықтағы серверлерде (бұлтта) өңделеді."],
+                    ["Бұлтты технологиялардың қай қызмет түрі IaaS деп аталады?", ["Инфрақұрылым ретінде қызмет көрсету", "Бағдарламалық қамтамасыз ету ретінде қызмет", "Платформа ретінде қызмет", "Деректер базасы ретінде қызмет", "Желі ретінде қызмет"], 0, "IaaS (Infrastructure as a Service) — виртуалды серверлер, сақтау орындарын жалға беру."],
+                    ["SaaS қызметі не ұсынады?", ["Интернет арқылы дайын бағдарламалық қосымшаларды (Google Docs, Gmail)", "Тек физикалық серверлерді", "Тек операциялық жүйені", "Тек желілік кабельдерді", "Тек антивирусты"], 0, "SaaS — Software as a Service."],
+                    ["Бұлтты технологияларда «қоғамдық бұлт» (Public cloud) нені білдіреді?", ["Провайдер барлық пайдаланушыларға интернет арқылы ашық ұсынатын бұлт", "Тек бір мекеменің ішкі бұлты", "Екі бұлттың қосындысы", "Интернетсіз жұмыс істейтін желі", "Тек мемлекеттік сервер"], 0, "Мысалы: AWS, Google Cloud, Microsoft Azure."],
+                    ["Жеке және қоғамдық бұлттың комбинациясы қалай аталады?", ["Гибридті бұлт", "Таратылған бұлт", "Қарапайым бұлт", "Локальді бұлт", "Жабық бұлт"], 0, "Гибридті бұлт екі модельдің де артықшылықтарын біріктіреді."],
+                    ["Бірнеше ортақ мүдделі ұйымдар тобы пайдаланатын бұлт түрі:", ["Қауымдастық бұлт (Community cloud)", "Қоғамдық бұлт", "Жеке бұлт", "Оқшауланған бұлт", "Үй бұлты"], 0, "Мысалы, бір саладағы университеттер немесе банктер тобы."],
+                    ["Бұлтты орналастыру үлгісіне (Deployment model) ЖАТПАЙТЫН қате нұсқа:", ["Физикалық бұлт (немесе Офлайн бұлт)", "Қоғамдық бұлт", "Жеке бұлт", "Гибридті бұлт", "Қауымдастық бұлт"], 0, "Негізгі 4 үлгі: Public, Private, Hybrid, Community."],
+                    ["Google қызметтеріне ЖАТПАЙТЫН бағдарлама:", ["Microsoft Word / Photoshop", "Google Docs", "Google Sheets", "Google Slides", "Google Calendar"], 0, "Word және Photoshop Google өнімдері емес."],
+                    ["Microsoft PowerPoint бағдарламасына балама Google қызметі:", ["Google Slides (Презентациялар)", "Google Docs", "Google Sheets", "Google Forms", "Google Keep"], 0, "Google Slides онлайн презентациялар жасауға арналған."],
+                    ["Microsoft Word бағдарламасына балама Google қызметі:", ["Google Docs", "Google Sheets", "Google Slides", "Google Maps", "Google Meet"], 0, "Google Docs — бұлттық мәтіндік редактор."],
+                    ["Google Docs құжатын өзгертуге мүмкіндік бермейтін режим:", ["Оқу режимі (Только чтение / Просмотр)", "Өңдеу режимі", "Ұсыныс режимі", "Баспа режимі", "Офлайн режим"], 0, "Бөлісу кезінде «Тек оқу» рұқсатын беруге болады."],
+                    ["Физикалық хост машинасының абстракциясы:", ["Виртуалды машина (VM)", "Желілік карта", "Қатты диск", "Процессор", "Аналық плата"], 0, "Бір физикалық серверде бірнеше оқшауланған виртуалды машина істей алады."],
+                    ["Бұлттық қызметтерді пайдаланудың негізгі кемшілігі:", ["Интернет байланысына тәуелділік және деректер қауіпсіздігі тәуекелі", "Кез келген жерден кіру мүмкіндігі", "Құрылғы шығынын азайту", "Автоматты резервтік көшірме", "Масштабтау жеңілдігі"], 0, "Тұрақты интернет болмаса бұлттық ресурстарға қол жеткізу қиын."],
+                    ["Мультимедиа дегеніміз не?", ["Мәтін, графика, дыбыс, анимация және бейнені біріктіретін технология", "Тек мәтіндік құжат", "Тек аудио файл", "Деректер базасы", "Операциялық жүйе"], 0, "Мультимедиа бірнеше медиа түрін интерактивті түрде біріктіреді."],
+                    ["Нүктелер (пиксельдер) торынан тұратын графика түрі:", ["Растрлық графика", "Векторлық графика", "3D графика", "Фракталды графика", "Сызықтық графика"], 0, "Мысалы: .jpg, .png, .bmp форматтары."],
+                    ["Суретті қайта жасауға арналған математикалық нұсқаулар жинағынан тұратын графика:", ["Векторлық графика", "Растрлық графика", "Пиксельдік графика", "Фотографика", "Нүктелік графика"], 0, "Масштабтағанда сапасы жоғалмайды (мысалы: .svg, .cdr, .ai)."],
+                    ["Мультимедиа өнімдері үшін ең танымал аудио форматтары:", ["MP3, WAV, AAC", "JPG, PNG, BMP", "MP4, AVI, MKV", "DOCX, TXT, PDF", "XLSX, CSV"], 0, "MP3 — ең кең таралған сығылған аудио формат."],
+                    ["Келесі файл кеңейтімдерінің қайсысы бейнемазмұнды (видео) білдіреді?", ["MP4, AVI, MKV", "MP3, WAV", "JPG, GIF, PNG", "DOCX, RTF", "EXE, DLL"], 0, "Бейнефайлдар MP4, AVI, MOV, MKV кеңейтілулерімен сақталады."],
+                    ["Егер файл кеңейтілуі .bmp болса, онда қандай мәлімет сақталады?", ["Растрлық графикалық кескін (сурет)", "Дыбыс", "Мәтіндік кесте", "Бейне", "Орындалатын бағдарлама"], 0, "BMP (Bitmap) — Windows-тың стандартты графикалық форматы."],
+                    ["Адам көзін үздіксіз қозғалысты қабылдауға алдандыратындай жылдамдықпен ауысатын кадрлар қатары:", ["Анимация / Бейне", "Статикалық сурет", "Мәтін", "Гиперсілтеме", "Инфографика"], 0, "Әдетте секундына 24–60 кадр жиілігі қолданылады."],
+                    ["Кескін файлындағы деректерді азырақ биттерді қамтитын етіп қайта кодтайтын әдіс:", ["Қысу (Сығу / Сжатие)", "Фрагментация", "Шифрлау", "Баспаға шығару", "Сұрыптау"], 0, "Сығу файл өлшемін кішірейтіп, сақтау мен жіберуді жеңілдетеді."],
+                    ["Мультимедиалық технологияларда интерактивтілік дегеніміз не?", ["Пайдаланушының мазмұнмен белсенді өзара әрекеттесу мүмкіндігі", "Видеоны тоқтата алмай көру", "Тек мәтін оқу", "Суретті басып шығару", "Компьютерді өшіру"], 0, "Интерактивтілікте қолданушы басқару, таңдау жасай алады."],
+                    ["Адамның қатысуынсыз сымсыз желілер арқылы дерек жинайтын және алмасатын құрылғылар жүйесі:", ["IoT (Заттар интернеті / Internet of Things)", "LAN", "VPN", "DNS", "HTTP"], 0, "Ақылды үй, смарт сағаттар, өнеркәсіптік сенсорлар — IoT мысалдары."],
+                    ["Смарт қалалар (Smart City) қандай мақсатта құрылады?", ["Тұрғындардың өмір сапасын арттыру, ресурстарды тиімді басқару үшін", "Интернетті шектеу үшін", "Тек жарнама көрсету үшін", "Қағаз құжаттарды көбейту үшін", "Ауа райын өзгерту үшін"], 0, "Көлік, энергия, қауіпсіздік және экологияны цифрландыру."],
+                    ["Элемент туралы ақпаратты қамтитын машинада оқылатын оптикалық жапсырма:", ["QR-код / Штрих-код", "IP адрес", "URL сілтеме", "ЭЦҚ", "Домен"], 0, "Смартфон камерасы арқылы лезде оқылады."],
+                    ["Өзгерту, бұзу немесе алдау мүмкін болмайтындай орталықтандырылмаған ақпаратты жазу жүйесі:", ["Блокчейн (Blockchain)", "MS Excel", "Word құжаты", "FTP сервер", "Локальді желі"], 0, "Блокчейнде деректер өзара байланысқан блоктар тізбегінде сақталады."],
+                    ["АКТ көмегімен мемлекет пен азаматтар арасындағы өзара әрекеттестіктің бірыңғай механизмі:", ["Электрондық үкімет (e-Gov)", "Электрондық дүкен", "Әлеуметтік желі", "Видеохостинг", "Блог"], 0, "Қазақстанда egov.kz порталы арқылы жүзеге асырылады."],
+                    ["ЭЦҚ (Электрондық цифрлық қолтаңба) деген не?", ["Электрондық құжатқа заңды күш беретін және иесін растайтын цифрлық таңбалар жиынтығы", "Жай сурет ретінде салынған қол", "Email паролі", "Сайтқа кіру логині", "Телефон нөмірі"], 0, "ЭЦҚ қолмен қойылған қолтаңбамен теңестіріледі."],
+                    ["Қазақстанда ЭЦҚ тіркеу куәлігі қай жастан бастап беріледі?", ["16 жастан бастап", "18 жастан бастап", "21 жастан бастап", "14 жастан бастап", "25 жастан бастап"], 0, "16 жасқа толған азамат жеке куәлігімен ЭЦҚ ала алады."],
+                    ["Компьютерде eGov порталын қолдану үшін қандай бағдарлама орнатылуы керек?", ["NCALayer", "WinRAR", "Adobe Photoshop", "AutoCAD", "VLC Player"], 0, "NCALayer — ЭЦҚ кілттерін браузермен байланыстыратын бағдарлама."],
+                    ["Дереккөздерде аталған G2C (Үкіметтен Азаматқа) электрондық қызметінің үлгісі:", ["eGov порталында онлайн анықтама алу, салық төлеу", "Зауыттар арасында шикізат сату", "OLX-те жеке зат сату", "Amazon-нан кітап сатып алу", "Блогердің жарнама сатуы"], 0, "Government-to-Consumer — мемлекеттік қызметтерді азаматтарға онлайн ұсыну."],
+                    ["Amazon сияқты бөлшек сауда сайтында жеке тұтынушының өнім сатып алуы қандай модель?", ["B2C (Бизнес — Тұтынушы)", "B2B", "C2C", "G2C", "G2B"], 0, "Business-to-Consumer."],
+                    ["Компаниялар арасындағы шикізат, бөлшектер және қызметтерді сатып алу моделі:", ["B2B (Бизнес — Бизнес)", "B2C", "C2C", "G2C", "C2G"], 0, "Business-to-Business."],
+                    ["eBay немесе OLX сияқты платформаларда жеке тұлғаның басқа жеке тұлғаға зат сатуы:", ["C2C (Тұтынушы — Тұтынушы)", "B2B", "B2C", "G2C", "G2B"], 0, "Consumer-to-Consumer."],
+                    ["C2C моделіндегі платформалардың негізгі кіріс көзі:", ["Транзакциялар мен жарнамалық хабарландырулардан алынатын комиссия", "Мемлекеттік салық", "Мұғалімдер жалақысы", "Кітап сату", "Бейне ойындар"], 0, "Платформа сатушы мен сатып алушыны байланыстырып, комиссия алады."],
+                    ["Электрондық коммерцияның артықшылығына ЖАТПАЙТЫН нұсқа:", ["Тауарды сатып алмас бұрын қолмен ұстап, физикалық тексеру мүмкіндігі", "24/7 қолжетімділік", "Географиялық шектеулердің болмауы", "Уақыт үнемдеу", "Салыстырмалы түрде төмен баға"], 0, "Онлайн саудада тауарды алдын ала физикалық көру мүмкін емес."],
+                    ["Дискретті күнделік стиліндегі мәтін жазбаларынан тұратын ақпараттық веб-сайт:", ["Блог", "Кесте", "Деректер базасы", "Сервер", "Антивирус"], 0, "Блогта жазбалар хронологиялық тәртіппен жарияланады."],
+                    ["Электрондық оқыту (E-learning) платформаларына мысал:", ["Moodle, Coursera, Google Classroom", "Paint, Notepad", "WinRAR, 7-Zip", "Kaspersky, Avast", "VLC, Winamp"], 0, "Бұл платформалар қашықтан оқытуды ұйымдастыруға арналған."],
+                    ["Өнеркәсіптік роботтарды статистика бойынша қай мемлекет ең көп қолданады?", ["Қытай, Жапония, Оңтүстік Корея", "Бразилия", "Канада", "Австралия", "Түркия"], 0, "Азияның жетекші индустриялық елдері роботтандыру бойынша көш бастап тұр."],
+                    ["3G деректерді беру жылдамдығы шамамен қандай?", ["2 Мбит/с – 21 Мбит/с дейін", "2.4 кбит/с", "10 Гбит/с", "100 Тбит/с", "10 бит/с"], 0, "3G мобильді интернет пен бейнеқоңырауларды қамтамасыз етті."],
+                    ["Сабақты қызықты етіп, геймификация және телефон арқылы викторина ұйымдастыратын құрал:", ["Kahoot! / Quizizz", "MS Word", "ABBYY FineReader", "NCALayer", "Paint"], 0, "Kahoot! мен Quizizz оқушылармен интерактивті тест өткізуге арналған."],
+                    ["Қағаз тесттерді телефон камерасы арқылы лезде тексеруге арналған сканер-қосымша:", ["ZipGrade / Plickers", "Zoom", "YouTube", "Google Maps", "Telegram"], 0, "ZipGrade мұғалімнің қағазбастылығын азайтып, жауап парақтарын тез тексереді."],
+                    ["Көру қабілеті нашар оқушыларға арналған инклюзивті білім беру бағдарламалары:", ["Экраннан оқу бағдарламалары (Screen readers, JAWS, NVDA)", "Графикалық ойындар", "Архиваторлар", "Антивирустар", "Видеомонтаж құралдары"], 0, "Экрандағы мәтінді дауыспен оқып беретін ассистивті технологиялар."],
+                    ["Педагогтың сабақ жоспарын, тест сұрақтарын дайындауға көмектесетін негізгі AI құралдары:", ["ChatGPT, Gemini, Claude", "WinRAR", "Calc", "Photoshop 7", "Notepad"], 0, "Генеративті ЖИ (AI) мәтін, жоспар және идеялар генерациялайды."],
+                    ["Мұғалімдерге тапсырмаларды деңгейге бөлу, IEP құру функциялары бар AI құралы:", ["MagicSchool AI / Diffit", "Paint", "Zoom", "CorelDRAW", "Skype"], 0, "MagicSchool AI арнайы педагогтарға арналған 60+ ЖИ құралдарын ұсынады."],
+                    ["Тек сіз жүктеген дереккөздерден (PDF, Google Doc) ғана ақпарат іздеп беретін AI көмекші:", ["NotebookLM", "Sora", "Midjourney", "Suno", "Runway"], 0, "Google жасаған NotebookLM — жеке зерттеуші ЖИ көмекшісі."],
+                    ["Презентацияларды автоматты түрде жасап беретін ЖИ (AI) құралы:", ["Gamma App / Tome", "Audacity", "WinZip", "FileZilla", "PuTTY"], 0, "Gamma енгізілген тақырып бойынша дайын слайдтар жасап береді."],
+                    ["Білім беруде ЖИ-ді (AI) қолдануға қатысты басты қауіптердің бірі:", ["Академиялық адалдықтың бұзылуы (көшіру) және деректер құпиялылығы", "Уақыттың үнемделуі", "Жеке оқыту траекториясы", "Тілдік кедергінің азаюы", "Сабақтың қызықты болуы"], 0, "Оқушылардың дайын жауапты ойланбай көшіру қаупі және дербес деректер."],
+                    ["ЖИ технологиялары мұғалімдерге қандай жаңа мүмкіндік ашады?", ["Рутиналық жұмыстарды автоматтандырып, сараланған тапсырмалар дайындау", "Мұғалімдерді толық алмастыру", "Интернетті өшіру", "Қағазбастылықты арттыру", "Білім сапасын төмендету"], 0, "ЖИ — педагогтың жұмысын жеңілдететін заманауи ассистент."],
+                    ["Компьютер мен адам арасындағы визуалды (терезе, белгіше) өзара әрекеттесу интерфейсі:", ["GUI (Графикалық пайдаланушы интерфейсі)", "CLI", "BIOS", "DNS", "SQL"], 0, "GUI — Graphical User Interface."]
+                ]
+            }
+        ];
+
+        /* =====================================================================
+           4. APPLICATION STATE
+           ===================================================================== */
+        let globalMode = 'practice'; // 'practice' | 'exam'
+        let currentSection = null;
+        let activeQuestions = [];
+        let currentIndex = 0;
+        let userAnswers = []; // array of selected option indices (original index) or null
+        let bookmarks = new Set();
+        let timerInterval = null;
+        let timeLeft = 3600; // 60 min in seconds
+        let isMistakesMode = false;
+
+        function loadProgress() {
+            try {
+                return JSON.parse(localStorage.getItem('akt_quiz_progress_2025') || '{}');
+            } catch {
+                return {};
+            }
+        }
+
+        function saveSectionResult(secId, percent, correct, total) {
+            const data = loadProgress();
+            const prev = data[secId];
+            data[secId] = {
+                bestPercent: prev ? Math.max(prev.bestPercent, percent) : percent,
+                lastPercent: percent,
+                correct: correct,
+                total: total,
+                attempts: prev ? prev.attempts + 1 : 1
+            };
+            localStorage.setItem('akt_quiz_progress_2025', JSON.stringify(data));
+        }
+
+        function resetAllProgress() {
+            showModal(
+                'Прогресті тазалау',
+                'Барлық сақталған нәтижелер мен үздік көрсеткіштер өшіріледі. Жалғастырасыз ба?',
+                () => {
+                    localStorage.removeItem('akt_quiz_progress_2025');
+                    renderHome();
+                },
+                'Өшіру',
+                'bg-rose-600 hover:bg-rose-700'
+            );
+        }
+
+        /* =====================================================================
+           5. HOME VIEW RENDERING
+           ===================================================================== */
+        function setGlobalMode(mode) {
+            globalMode = mode;
+            const pBtn = document.getElementById('modePracticeBtn');
+            const eBtn = document.getElementById('modeExamBtn');
+            if (mode === 'practice') {
+                pBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-indigo-600 text-white shadow-sm';
+                eBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+            } else {
+                eBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-amber-500 text-white shadow-sm';
+                pBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+            }
+            playTone('click');
+        }
+
+        function renderHome() {
+            const progress = loadProgress();
+            const grid = document.getElementById('sectionsGrid');
+            grid.innerHTML = '';
+
+            let completedCount = 0;
+            let sumBest = 0;
+
+            QUIZ_SECTIONS.forEach((sec) => {
+                const stat = progress[sec.id];
+                const best = stat ? stat.bestPercent : 0;
+                const passed = stat && stat.attempts > 0;
+                if (passed) {
+                    completedCount++;
+                    sumBest += best;
+                }
+
+                const card = document.createElement('div');
+                card.className = 'glass-card rounded-3xl p-6 flex flex-col justify-between cursor-pointer group';
+                card.onclick = () => startSection(sec.id);
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${sec.color} flex items-center justify-center text-2xl shadow-lg group-hover:scale-110 transition-transform">
+                                ${sec.icon}
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold ${passed ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'}">
+                                ${passed ? `Үздік: ${best}%` : 'Өтілмеген'}
+                            </span>
+                        </div>
+                        <h3 class="font-bold text-base sm:text-lg leading-snug mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                            ${sec.title}
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-5">
+                            ${sec.desc}
+                        </p>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+                            <span class="text-slate-500 dark:text-slate-400">${sec.questions.length} сұрақ • 5 нұсқа</span>
+                            <span class="${best >= 70 ? 'text-emerald-600 dark:text-emerald-400' : 'text-indigo-600 dark:text-indigo-400'}">${best}%</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden mb-4">
+                            <div class="h-full bg-gradient-to-r ${sec.color} rounded-full transition-all duration-500" style="width: ${best}%"></div>
+                        </div>
+                        <div class="flex items-center justify-between text-xs font-bold text-indigo-600 dark:text-indigo-400">
+                            <span>${passed ? 'Қайта тапсыру' : 'Тестті бастау'}</span>
+                            <span class="group-hover:translate-x-1 transition-transform">→</span>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            document.getElementById('totalAnsweredStat').textContent = `${completedCount}/5`;
+            document.getElementById('avgScoreStat').textContent = completedCount > 0 ? `${Math.round(sumBest / completedCount)}%` : '0%';
+        }
+
+        /* =====================================================================
+           6. QUIZ LOGIC (Start, Shuffle, Answer, Timer, Navigator)
+           ===================================================================== */
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function prepareQuestions(rawList, shouldShuffle) {
+            let list = rawList.map((q, idx) => {
+                // Tag options with their original correctness
+                let opts = q[1].map((text, oi) => ({
+                    text,
+                    isCorrect: oi === q[2]
+                }));
+                if (shouldShuffle) opts = shuffleArray(opts);
+                return {
+                    origIndex: idx,
+                    question: q[0],
+                    options: opts,
+                    explanation: q[3]
+                };
+            });
+            if (shouldShuffle) list = shuffleArray(list);
+            return list;
+        }
+
+        function startSection(secId, customQuestions = null, mistakesOnly = false) {
+            currentSection = QUIZ_SECTIONS.find(s => s.id === secId);
+            if (!currentSection) return;
+
+            isMistakesMode = mistakesOnly;
+            const shouldShuffle = document.getElementById('shuffleToggle').checked && !mistakesOnly;
+
+            if (customQuestions) {
+                activeQuestions = customQuestions;
+            } else {
+                activeQuestions = prepareQuestions(currentSection.questions, shouldShuffle);
+            }
+
+            currentIndex = 0;
+            userAnswers = new Array(activeQuestions.length).fill(null);
+            bookmarks = new Set();
+
+            // Update UI views
+            document.getElementById('homeView').classList.add('hidden');
+            document.getElementById('resultView').classList.add('hidden');
+            document.getElementById('quizView').classList.remove('hidden');
+            document.getElementById('navHomeBtn').classList.remove('hidden');
+
+            document.getElementById('quizSectionTitle').textContent = isMistakesMode
+                ? `${currentSection.title} (Қателер)`
+                : currentSection.title;
+
+            const modeBadge = document.getElementById('quizModeBadge');
+            if (globalMode === 'practice' || isMistakesMode) {
+                modeBadge.textContent = isMistakesMode ? 'Қатемен жұмыс' : 'Дайындық';
+                modeBadge.className = 'px-3 py-1 rounded-full text-xs font-bold shrink-0 bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300';
+                stopTimer();
+                document.getElementById('timerBox').classList.add('hidden');
+                document.getElementById('timerBox').classList.remove('flex');
+            } else {
+                modeBadge.textContent = 'Емтихан';
+                modeBadge.className = 'px-3 py-1 rounded-full text-xs font-bold shrink-0 bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300';
+                startTimer(60 * 60); // 60 minutes
+            }
+
+            document.getElementById('totalQCountText').textContent = activeQuestions.length;
+            renderQuestion();
+            renderNavigator();
+            playTone('click');
+        }
+
+        function startTimer(seconds) {
+            stopTimer();
+            timeLeft = seconds;
+            const timerBox = document.getElementById('timerBox');
+            timerBox.classList.remove('hidden');
+            timerBox.classList.add('flex');
+            updateTimerDisplay();
+
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    stopTimer();
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function updateTimerDisplay() {
+            const m = Math.floor(timeLeft / 60);
+            const s = timeLeft % 60;
+            document.getElementById('timerText').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        function renderQuestion() {
+            const q = activeQuestions[currentIndex];
+            const ans = userAnswers[currentIndex];
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+            const showFeedback = (globalMode === 'practice' || isMistakesMode) && ans !== null;
+
+            document.getElementById('currentQIndexText').textContent = currentIndex + 1;
+            document.getElementById('questionNumberPill').textContent = `Сұрақ №${currentIndex + 1}`;
+            document.getElementById('questionText').textContent = q.question;
+
+            // Bookmark state
+            const bmBtn = document.getElementById('bookmarkBtn');
+            if (bookmarks.has(currentIndex)) {
+                bmBtn.className = 'flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-colors bg-amber-100 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400';
+                bmBtn.querySelector('svg').setAttribute('fill', 'currentColor');
+            } else {
+                bmBtn.className = 'flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-colors bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-amber-500';
+                bmBtn.querySelector('svg').setAttribute('fill', 'none');
+            }
+
+            // Progress Bar
+            const pct = ((currentIndex + 1) / activeQuestions.length) * 100;
+            document.getElementById('quizProgressBar').style.width = `${pct}%`;
+
+            // Options
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+
+            q.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                let stateClass = 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-indigo-50/50 dark:hover:bg-indigo-500/10 text-slate-800 dark:text-slate-200';
+                let badgeClass = 'bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-600';
+
+                if (showFeedback) {
+                    if (opt.isCorrect) {
+                        stateClass = 'bg-emerald-50 dark:bg-emerald-500/15 border-emerald-500 text-emerald-900 dark:text-emerald-200 ring-1 ring-emerald-500/40';
+                        badgeClass = 'bg-emerald-500 text-white border-emerald-500';
+                    } else if (i === ans && !opt.isCorrect) {
+                        stateClass = 'bg-rose-50 dark:bg-rose-500/15 border-rose-500 text-rose-900 dark:text-rose-200 ring-1 ring-rose-500/40';
+                        badgeClass = 'bg-rose-500 text-white border-rose-500';
+                    } else {
+                        stateClass = 'opacity-60 bg-slate-50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700';
+                    }
+                } else if (i === ans) {
+                    stateClass = 'bg-sky-50 dark:bg-sky-500/15 border-sky-500 text-sky-900 dark:text-sky-200 ring-1 ring-sky-500/40';
+                    badgeClass = 'bg-sky-500 text-white border-sky-500';
+                }
+
+                btn.className = `option-btn w-full text-left p-4 rounded-2xl border flex items-center gap-4 ${stateClass}`;
+                btn.onclick = () => selectOption(i);
+
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-xl shrink-0 flex items-center justify-center text-xs font-extrabold ${badgeClass}">
+                        ${letters[i]}
+                    </span>
+                    <span class="text-sm sm:text-base font-medium leading-snug">${opt.text}</span>
+                `;
+                container.appendChild(btn);
+            });
+
+            // Explanation box
+            const expBox = document.getElementById('explanationBox');
+            if (showFeedback && q.explanation) {
+                document.getElementById('explanationText').textContent = q.explanation;
+                expBox.classList.remove('hidden');
+            } else {
+                expBox.classList.add('hidden');
+            }
+
+            // Prev / Next buttons
+            document.getElementById('prevBtn').disabled = currentIndex === 0;
+            const nextBtn = document.getElementById('nextBtn');
+            if (currentIndex === activeQuestions.length - 1) {
+                nextBtn.innerHTML = `Аяқтау <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>`;
+                nextBtn.onclick = confirmFinishQuiz;
+            } else {
+                nextBtn.innerHTML = `Келесі <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>`;
+                nextBtn.onclick = nextQuestion;
+            }
+
+            renderNavigator();
+        }
+
+        function selectOption(optIndex) {
+            if ((globalMode === 'practice' || isMistakesMode) && userAnswers[currentIndex] !== null) {
+                return; // Lock answer in practice mode after selection
+            }
+            userAnswers[currentIndex] = optIndex;
+            const isCorrect = activeQuestions[currentIndex].options[optIndex].isCorrect;
+
+            if (globalMode === 'practice' || isMistakesMode) {
+                playTone(isCorrect ? 'correct' : 'wrong');
+            } else {
+                playTone('click');
+            }
+            renderQuestion();
+        }
+
+        function toggleBookmark() {
+            if (bookmarks.has(currentIndex)) {
+                bookmarks.delete(currentIndex);
+            } else {
+                bookmarks.add(currentIndex);
+            }
+            playTone('click');
+            renderQuestion();
+        }
+
+        function nextQuestion() {
+            if (currentIndex < activeQuestions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+            }
+        }
+
+        function jumpToQuestion(idx) {
+            currentIndex = idx;
+            renderQuestion();
+        }
+
+        function renderNavigator() {
+            const grid = document.getElementById('navigatorGrid');
+            grid.innerHTML = '';
+
+            let answeredCount = 0;
+            activeQuestions.forEach((q, idx) => {
+                const ans = userAnswers[idx];
+                if (ans !== null) answeredCount++;
+
+                const btn = document.createElement('button');
+                let bg = 'bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700';
+
+                if (idx === currentIndex) {
+                    bg = 'bg-indigo-600 text-white shadow-md shadow-indigo-500/30 ring-2 ring-indigo-300 dark:ring-indigo-400';
+                } else if (bookmarks.has(idx)) {
+                    bg = 'bg-amber-400 text-slate-900 font-bold';
+                } else if (ans !== null) {
+                    if (globalMode === 'practice' || isMistakesMode) {
+                        const isOk = q.options[ans].isCorrect;
+                        bg = isOk ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white';
+                    } else {
+                        bg = 'bg-sky-500 text-white';
+                    }
+                }
+
+                btn.className = `h-9 rounded-xl text-xs font-bold transition-all ${bg}`;
+                btn.textContent = idx + 1;
+                btn.onclick = () => jumpToQuestion(idx);
+                grid.appendChild(btn);
+            });
+
+            document.getElementById('answeredCountBadge').textContent = `${answeredCount} / ${activeQuestions.length}`;
+        }
+
+        /* =====================================================================
+           7. FINISH QUIZ & RESULTS
+           ===================================================================== */
+        function confirmFinishQuiz() {
+            const unanswered = userAnswers.filter(a => a === null).length;
+            const msg = unanswered > 0
+                ? `${unanswered} сұраққа жауап берілген жоқ. Тестті қазір аяқтайсыз ба?`
+                : 'Барлық сұрақтарға жауап берілді. Нәтижені көру үшін аяқтайсыз ба?';
+            showModal('Тестті аяқтау', msg, finishQuiz, 'Аяқтау', 'bg-emerald-600 hover:bg-emerald-700');
+        }
+
+        function confirmGoHome() {
+            showModal(
+                'Басты бетке шығу',
+                'Ағымдағы тест прогресі жоғалады. Басты бетке оралғыңыз келе ме?',
+                goHome,
+                'Шығу',
+                'bg-rose-600 hover:bg-rose-700'
+            );
+        }
+
+        function goHome() {
+            stopTimer();
+            document.getElementById('quizView').classList.add('hidden');
+            document.getElementById('resultView').classList.add('hidden');
+            document.getElementById('homeView').classList.remove('hidden');
+            document.getElementById('navHomeBtn').classList.add('hidden');
+            renderHome();
+        }
+
+        function finishQuiz() {
+            stopTimer();
+            let correct = 0;
+            let wrong = 0;
+            let empty = 0;
+
+            activeQuestions.forEach((q, idx) => {
+                const ans = userAnswers[idx];
+                if (ans === null) empty++;
+                else if (q.options[ans].isCorrect) correct++;
+                else wrong++;
+            });
+
+            const total = activeQuestions.length;
+            const percent = Math.round((correct / total) * 100);
+
+            if (!isMistakesMode) {
+                saveSectionResult(currentSection.id, percent, correct, total);
+            }
+
+            // Show Result View
+            document.getElementById('quizView').classList.add('hidden');
+            document.getElementById('resultView').classList.remove('hidden');
+
+            document.getElementById('resultPercentText').textContent = `${percent}%`;
+            document.getElementById('resultFractionText').textContent = `${correct} / ${total}`;
+            document.getElementById('resCorrectCount').textContent = correct;
+            document.getElementById('resWrongCount').textContent = wrong;
+            document.getElementById('resUnansweredCount').textContent = empty;
+            document.getElementById('resultSubtitle').textContent = currentSection.title;
+
+            let emoji = '📚';
+            let grade = 'Қайта дайындалу керек';
+            if (percent >= 90) { emoji = '🏆'; grade = 'Өте жақсы! (5)'; }
+            else if (percent >= 75) { emoji = '🎉'; grade = 'Жақсы нәтиже! (4)'; }
+            else if (percent >= 50) { emoji = '👍'; grade = 'Қанағаттанарлық (3)'; }
+
+            document.getElementById('resultEmoji').textContent = emoji;
+            document.getElementById('resultGradeTitle').textContent = grade;
+
+            // Mistakes retry button visibility
+            const hasMistakes = (wrong + empty) > 0;
+            document.getElementById('retryMistakesBtn').classList.toggle('hidden', !hasMistakes);
+
+            renderReviewList('all');
+            playTone(percent >= 50 ? 'correct' : 'wrong');
+        }
+
+        function startMistakesQuiz() {
+            const wrongQs = activeQuestions.filter((q, idx) => {
+                const ans = userAnswers[idx];
+                return ans === null || !q.options[ans].isCorrect;
+            });
+            if (wrongQs.length > 0) {
+                startSection(currentSection.id, wrongQs, true);
+            }
+        }
+
+        function restartCurrentSection() {
+            startSection(currentSection.id);
+        }
+
+        function renderReviewList(filter) {
+            const allBtn = document.getElementById('filterAllBtn');
+            const wrongBtn = document.getElementById('filterWrongBtn');
+            if (filter === 'all') {
+                allBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white';
+                wrongBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+            } else {
+                wrongBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 text-white';
+                allBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+            }
+
+            const container = document.getElementById('reviewListContainer');
+            container.innerHTML = '';
+
+            activeQuestions.forEach((q, idx) => {
+                const ans = userAnswers[idx];
+                const isCorrect = ans !== null && q.options[ans].isCorrect;
+                if (filter === 'wrong' && isCorrect) return;
+
+                const correctOpt = q.options.find(o => o.isCorrect);
+                const userOpt = ans !== null ? q.options[ans] : null;
+
+                const item = document.createElement('div');
+                item.className = `p-4 rounded-2xl border ${isCorrect ? 'border-emerald-200 dark:border-emerald-500/30 bg-emerald-50/40 dark:bg-emerald-500/5' : 'border-rose-200 dark:border-rose-500/30 bg-rose-50/40 dark:bg-rose-500/5'}`;
+
+                item.innerHTML = `
+                    <div class="flex items-start justify-between gap-3 mb-2">
+                        <span class="font-bold text-sm text-slate-900 dark:text-white">${idx + 1}. ${q.question}</span>
+                        <span class="px-2 py-0.5 rounded-lg text-[11px] font-bold shrink-0 ${isCorrect ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white'}">
+                            ${isCorrect ? 'Дұрыс' : (ans === null ? 'Бос' : 'Қате')}
+                        </span>
+                    </div>
+                    <div class="text-xs sm:text-sm space-y-1">
+                        ${!isCorrect && userOpt ? `<div class="text-rose-600 dark:text-rose-400">Сіздің жауабыңыз: <strong>${userOpt.text}</strong></div>` : ''}
+                        <div class="text-emerald-700 dark:text-emerald-400">Дұрыс жауап: <strong>${correctOpt.text}</strong></div>
+                        ${q.explanation ? `<div class="text-slate-500 dark:text-slate-400 text-xs mt-1.5 pt-1.5 border-t border-slate-200/50 dark:border-white/5">💡 ${q.explanation}</div>` : ''}
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        /* =====================================================================
+           8. KEYBOARD SHORTCUTS
+           ===================================================================== */
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('quizView').classList.contains('hidden')) return;
+            if (!document.getElementById('customModal').classList.contains('hidden')) return;
+
+            const key = e.key.toLowerCase();
+            if (['1', '2', '3', '4', '5'].includes(key)) {
+                selectOption(parseInt(key) - 1);
+            } else if (['a', 'b', 'c', 'd', 'e'].includes(key)) {
+                if (key === 'b' && e.shiftKey) {
+                    toggleBookmark();
+                } else {
+                    const map = { a: 0, b: 1, c: 2, d: 3, e: 4 };
+                    selectOption(map[key]);
+                }
+            } else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+                if (currentIndex < activeQuestions.length - 1) nextQuestion();
+            } else if (e.key === 'ArrowLeft') {
+                prevQuestion();
+            }
+        });
+
+        /* =====================================================================
+           9. INITIALIZE
+           ===================================================================== */
+        window.onload = () => {
+            renderHome();
+        };
+    </script>
+</body>
+</html>
+```
